@@ -1180,10 +1180,7 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnSabado28" onclick="mostrarDia('sabado28')">
-            <i class="fas fa-calendar-day"></i> Sábado, 28 Noviembre 2026
-          </button>
-          <button class="tab-btn" id="btnDomingo29" onclick="mostrarDia('domingo29')">
+          <button class="tab-btn active" id="btnDomingo29" onclick="mostrarDia('domingo29')">
             <i class="fas fa-calendar-day"></i> Domingo, 29 Noviembre 2026
           </button>
           <button class="tab-btn" id="btnLunes30" onclick="mostrarDia('lunes30')">
@@ -1522,7 +1519,7 @@
     }
 
     function iniciarContadorVistas() {
-      var vistasActuales = 3425;
+      var vistasActuales = 4825;
       var elVistas = document.getElementById("contadorVisitas");
       if (!elVistas) return;
 
@@ -1533,17 +1530,6 @@
         }
       }, 12000);
     }
-
-    var programacionSabado28 = [
-      { hora: "12:00", fin: "13:04", titulo: "Serie Comedia: Los Tres Chiflados", categoria: "serie" },
-      { hora: "13:04", fin: "14:11", titulo: "Anime: Los Thundercast", categoria: "animacion" },
-      { hora: "14:11", fin: "16:13", titulo: "Pelicula: Sonic 2 La película", categoria: "pelicula" },
-      { hora: "16:13", fin: "17:32", titulo: "Especial Concert: Eminem", categoria: "musical" },
-      { hora: "17:32", fin: "18:10", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
-      { hora: "18:10", fin: "19:17", titulo: "Series Temporada 2 : Hanna Montana", categoria: "serie" },
-      { hora: "19:17", fin: "21:19", titulo: "Pelicula: Tornados", categoria: "pelicula" },
-      { hora: "21:19", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
 
     var programacionDomingo29 = [
       { hora: "12:00", fin: "13:14", titulo: "Anime: Dragon Ball", categoria: "animacion" },
@@ -1567,7 +1553,7 @@
       { hora: "23:05", fin: "16:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "sabado28";
+    var diaActual = "domingo29";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -1604,16 +1590,13 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnSab = document.getElementById("btnSabado28");
       var btnDom = document.getElementById("btnDomingo29");
       var btnLun = document.getElementById("btnLunes30");
 
-      if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado28" ? " active" : "");
       if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo29" ? " active" : "");
       if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes30" ? " active" : "");
 
-      var lista = programacionSabado28;
-      if (dia === "domingo29") lista = programacionDomingo29;
+      var lista = programacionDomingo29;
       if (dia === "lunes30") lista = programacionLunes30;
 
       var contenedor = document.getElementById("grillaProgramacion");
@@ -1623,7 +1606,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "sabado28" && diaSemana === 6) || (dia === "domingo29" && diaSemana === 0) || (dia === "lunes30" && diaSemana === 1);
+      var esHoy = (dia === "domingo29" && diaSemana === 0) || (dia === "lunes30" && diaSemana === 1);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -1718,11 +1701,10 @@
 
       iniciarContadorVistas();
       iniciarPlayer();
-      mostrarDia('sabado28');
+      mostrarDia('domingo29');
       
       setInterval(function() {
-        if (diaActual === 'sabado28') mostrarDia('sabado28');
-        else if (diaActual === 'domingo29') mostrarDia('domingo29');
+        if (diaActual === 'domingo29') mostrarDia('domingo29');
         else if (diaActual === 'lunes30') mostrarDia('lunes30');
       }, 60000);
     };
