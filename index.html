@@ -1180,10 +1180,7 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnDomingo29" onclick="mostrarDia('domingo29')">
-            <i class="fas fa-calendar-day"></i> Domingo, 29 Noviembre 2026
-          </button>
-          <button class="tab-btn" id="btnLunes30" onclick="mostrarDia('lunes30')">
+          <button class="tab-btn active" id="btnLunes30" onclick="mostrarDia('lunes30')">
             <i class="fas fa-calendar-day"></i> Lunes 30 Noviembre 2026
           </button>
         </div>
@@ -1519,7 +1516,7 @@
     }
 
     function iniciarContadorVistas() {
-      var vistasActuales = 4825;
+      var vistasActuales = 5045;
       var elVistas = document.getElementById("contadorVisitas");
       if (!elVistas) return;
 
@@ -1531,19 +1528,6 @@
       }, 12000);
     }
 
-    var programacionDomingo29 = [
-      { hora: "12:00", fin: "13:14", titulo: "Anime: Dragon Ball", categoria: "animacion" },
-      { hora: "13:14", fin: "14:04", titulo: "Anime: Mazinger Z", categoria: "animacion" },
-      { hora: "14:04", fin: "15:37", titulo: "Pelicula: Cuenta Regresiva Para El Fin Del Mundo", categoria: "pelicula" },
-      { hora: "15:37", fin: "17:59", titulo: "Especial Concert: U2", categoria: "musical" },
-      { hora: "17:59", fin: "18:45", titulo: "Santa Misa", categoria: "religioso" },
-      { hora: "18:45", fin: "19:17", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
-      { hora: "19:17", fin: "20:25", titulo: "Series Temporada 2 : Hannah Montana", categoria: "serie" },
-      { hora: "20:25", fin: "21:13", titulo: "Documental: Coronavirus El Origen", categoria: "general" },
-      { hora: "21:13", fin: "22:25", titulo: "Pelicula: Mega Relámpago 2", categoria: "pelicula" },
-      { hora: "22:25", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionLunes30 = [
       { hora: "16:00", fin: "18:43", titulo: "Especial Concert : Soda Stereo", categoria: "musical" },
       { hora: "18:43", fin: "19:21", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
@@ -1553,7 +1537,7 @@
       { hora: "23:05", fin: "16:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "domingo29";
+    var diaActual = "lunes30";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -1590,14 +1574,11 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnDom = document.getElementById("btnDomingo29");
       var btnLun = document.getElementById("btnLunes30");
 
-      if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo29" ? " active" : "");
       if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes30" ? " active" : "");
 
-      var lista = programacionDomingo29;
-      if (dia === "lunes30") lista = programacionLunes30;
+      var lista = programacionLunes30;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -1606,7 +1587,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "domingo29" && diaSemana === 0) || (dia === "lunes30" && diaSemana === 1);
+      var esHoy = (dia === "lunes30" && diaSemana === 1);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -1701,11 +1682,10 @@
 
       iniciarContadorVistas();
       iniciarPlayer();
-      mostrarDia('domingo29');
+      mostrarDia('lunes30');
       
       setInterval(function() {
-        if (diaActual === 'domingo29') mostrarDia('domingo29');
-        else if (diaActual === 'lunes30') mostrarDia('lunes30');
+        if (diaActual === 'lunes30') mostrarDia('lunes30');
       }, 60000);
     };
   </script>
