@@ -16,13 +16,16 @@
   <style>
     :root {
       --bg-dark: #121620;
-      --card-bg: rgba(22, 27, 38, 0.7);
+      --card-bg: rgba(22, 27, 38, 0.72);
       --card-border: rgba(255, 255, 255, 0.08);
       --primary: #00f2fe;
       --primary-glow: rgba(0, 242, 254, 0.35);
       --accent: #4facfe;
       --live-red: #ff2a5f;
       --live-green: #00e676;
+      --xmas-red: #ff3b5c;
+      --xmas-green: #22e584;
+      --xmas-gold: #ffd166;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
     }
@@ -37,8 +40,9 @@
     body {
       background-color: var(--bg-dark);
       background-image: 
-        radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.04) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(79, 172, 254, 0.04) 0%, transparent 40%);
+        radial-gradient(circle at 10% 20%, rgba(255, 59, 92, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 50% 10%, rgba(255, 209, 102, 0.05) 0%, transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(34, 229, 132, 0.06) 0%, transparent 40%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -48,25 +52,222 @@
       overflow-x: hidden;
     }
 
+    /* Copos de nieve navideños suaves */
+    .snowflakes-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.55);
+      user-select: none;
+      animation: fallSnow linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+    }
+
+    @keyframes fallSnow {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(105vh) translateX(28px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
     header {
       width: 100%;
-      padding: 12px 28px;
+      padding: 18px 28px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(18, 22, 32, 0.9);
+      background: rgba(18, 22, 32, 0.92);
       backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--card-border);
+      border-bottom: 1px solid rgba(255, 209, 102, 0.22);
       position: sticky;
       top: 0;
       z-index: 1000;
       box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
     }
 
+    /* Guirnalda superior de cascanueces alargados */
+    .xmas-lights {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 14px;
+      pointer-events: none;
+      z-index: 1001;
+    }
+
+    .nutcracker-bulb {
+      --coat-color: #ff3b5c;
+      --glow-color: rgba(255, 59, 92, 0.65);
+      width: 10px;
+      height: 22px;
+      position: relative;
+      display: inline-block;
+      transform-origin: top center;
+      animation: nutcrackerGlow 2s ease-in-out infinite alternate;
+    }
+
+    .nutcracker-bulb::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 1px;
+      width: 8px;
+      height: 6px;
+      background: var(--coat-color);
+      border-top: 2px solid var(--xmas-gold);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .nutcracker-bulb::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 1px;
+      width: 8px;
+      height: 15px;
+      border-radius: 1px 1px 3px 3px;
+      background:
+        linear-gradient(to bottom,
+          #fde68a 0 4px,
+          var(--coat-color) 4px 9px,
+          var(--xmas-gold) 9px 11px,
+          var(--coat-color) 11px 13px,
+          #1e293b 13px 15px
+        );
+      box-shadow: 0 2px 8px var(--glow-color);
+    }
+
+    .nutcracker-bulb:nth-child(4n+1) {
+      --coat-color: #ff3b5c;
+      --glow-color: rgba(255, 59, 92, 0.7);
+      animation-delay: 0s;
+    }
+    .nutcracker-bulb:nth-child(4n+2) {
+      --coat-color: #22e584;
+      --glow-color: rgba(34, 229, 132, 0.7);
+      animation-delay: 0.45s;
+    }
+    .nutcracker-bulb:nth-child(4n+3) {
+      --coat-color: #38bdf8;
+      --glow-color: rgba(56, 189, 248, 0.7);
+      animation-delay: 0.9s;
+    }
+    .nutcracker-bulb:nth-child(4n) {
+      --coat-color: #f59e0b;
+      --glow-color: rgba(255, 209, 102, 0.75);
+      animation-delay: 1.35s;
+    }
+
+    @keyframes nutcrackerGlow {
+      0% {
+        opacity: 0.65;
+        transform: rotate(-3deg) scale(0.96);
+        filter: drop-shadow(0 0 2px var(--glow-color));
+      }
+      100% {
+        opacity: 1;
+        transform: rotate(3deg) scale(1.06);
+        filter: drop-shadow(0 0 8px var(--glow-color));
+      }
+    }
+
+    /* Árbol navideño centrado encima de las cuentas regresivas */
+    .countdown-center-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.6));
+      animation: treeSway 4s ease-in-out infinite alternate;
+      flex-shrink: 0;
+    }
+
+    .countdown-center-tree svg {
+      width: 82px;
+      height: 118px;
+      overflow: visible;
+    }
+
+    .tree-star {
+      animation: starBlinkGlow 1.1s ease-in-out infinite alternate;
+      transform-origin: 32px 11px;
+    }
+
+    .tree-ornament {
+      animation: ornamentBlink 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes treeSway {
+      0% { transform: rotate(-1.5deg); }
+      100% { transform: rotate(1.5deg); }
+    }
+
+    @keyframes starBlinkGlow {
+      0% {
+        transform: scale(0.84);
+        opacity: 0.45;
+        filter: drop-shadow(0 0 2px rgba(255, 209, 102, 0.25));
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 0.9;
+        filter: drop-shadow(0 0 10px rgba(255, 235, 150, 0.85));
+      }
+      100% {
+        transform: scale(1.28);
+        opacity: 1;
+        filter: drop-shadow(0 0 16px rgba(255, 209, 102, 1)) drop-shadow(0 0 24px rgba(255, 255, 255, 0.85));
+      }
+    }
+
+    @keyframes ornamentBlink {
+      0% { opacity: 0.55; }
+      100% { opacity: 1; }
+    }
+
     .logo-container {
       display: flex;
       align-items: center;
       gap: 12px;
+      position: relative;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .xmas-hat {
+      position: absolute;
+      top: -12px;
+      left: -8px;
+      font-size: 20px;
+      transform: rotate(-22deg);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+      pointer-events: none;
     }
 
     .logo-img {
@@ -98,6 +299,14 @@
       letter-spacing: 1px;
     }
 
+    .xmas-badge-pill {
+      background: rgba(255, 59, 92, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      color: var(--xmas-gold);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
     .header-status {
       display: flex;
       align-items: center;
@@ -122,9 +331,6 @@
     .clock-widget .clock-time { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--primary); }
 
     .weather-widget-header { color: #fff; font-weight: 600; }
-
-    .visitor-counter i { color: var(--accent); }
-    .visitor-counter { color: #fff; font-weight: 600; }
 
     .live-indicator {
       background: rgba(0, 230, 118, 0.12);
@@ -179,19 +385,9 @@
       animation: floatCloudBack 4s ease-in-out infinite alternate;
     }
 
-    .animated-rain-1 { animation: dropRain 1s linear infinite; }
-    .animated-rain-2 { animation: dropRain 1.2s linear infinite 0.3s; }
-    .animated-rain-3 { animation: dropRain 0.9s linear infinite 0.6s; }
-
     @keyframes floatCloudBack {
       0% { transform: translate(0, 0); }
       100% { transform: translate(-3px, 2px); }
-    }
-
-    @keyframes dropRain {
-      0% { transform: translateY(-3px); opacity: 0; }
-      50% { opacity: 1; }
-      100% { transform: translateY(6px); opacity: 0; }
     }
 
     .main-container {
@@ -201,6 +397,121 @@
       display: flex;
       flex-direction: column;
       gap: 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Bloque de cuentas regresivas con arbolito encima al medio */
+    .countdown-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .countdown-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .countdown-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 18px 22px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .countdown-card.xmas-card {
+      border-color: rgba(255, 59, 92, 0.35);
+      background: linear-gradient(135deg, rgba(255, 59, 92, 0.08), rgba(22, 27, 38, 0.8));
+    }
+
+    .countdown-card.newyear-card {
+      border-color: rgba(255, 209, 102, 0.35);
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.08), rgba(22, 27, 38, 0.8));
+    }
+
+    .countdown-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .xmas-card .countdown-title { color: #ff6b85; }
+    .newyear-card .countdown-title { color: var(--xmas-gold); }
+
+    .countdown-target-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .countdown-units {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .countdown-unit {
+      background: rgba(8, 11, 17, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .countdown-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .countdown-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .countdown-celebration {
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(34, 229, 132, 0.12);
+      border: 1px solid rgba(34, 229, 132, 0.35);
+      color: var(--xmas-green);
+      font-weight: 700;
+      font-size: 15px;
     }
 
     .broadcast-layout {
@@ -222,8 +533,8 @@
       background: #000;
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 242, 254, 0.1);
-      border: 1px solid var(--card-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.25);
     }
 
     video {
@@ -283,14 +594,14 @@
 
     .chat-header {
       padding: 14px 18px;
-      background: rgba(0, 242, 254, 0.06);
+      background: linear-gradient(90deg, rgba(255, 59, 92, 0.12), rgba(255, 209, 102, 0.12), rgba(34, 229, 132, 0.12));
       border-bottom: 1px solid var(--card-border);
       font-weight: 700;
       font-size: 15px;
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--primary);
+      color: var(--xmas-gold);
     }
 
     .chat-messages {
@@ -685,71 +996,6 @@
 
     .btn-submit-wa:hover { filter: brightness(1.15); }
 
-    .weather-forecast-container {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      padding: 20px 24px;
-      border-radius: 16px;
-      border: 1px solid var(--card-border);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .weather-title {
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .weather-days-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .weather-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.25s;
-    }
-
-    .weather-card:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(0, 242, 254, 0.3);
-      transform: translateY(-2px);
-    }
-
-    .weather-card-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .weather-card-day {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .weather-card-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-transform: capitalize;
-    }
-
-    .weather-card-temps {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -767,7 +1013,7 @@
       gap: 10px;
     }
 
-    .section-title i { color: var(--primary); }
+    .section-title i { color: var(--xmas-gold); }
 
     .tabs-container {
       display: flex;
@@ -796,10 +1042,10 @@
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(79, 172, 254, 0.15));
-      color: var(--primary);
-      border-color: var(--primary);
-      box-shadow: 0 0 15px var(--primary-glow);
+      background: linear-gradient(135deg, rgba(255, 59, 92, 0.16), rgba(255, 209, 102, 0.14), rgba(34, 229, 132, 0.16));
+      color: var(--xmas-gold);
+      border-color: var(--xmas-gold);
+      box-shadow: 0 0 15px rgba(255, 209, 102, 0.25);
     }
 
     .schedule-grid {
@@ -824,7 +1070,7 @@
 
     .schedule-card:hover {
       transform: translateX(4px);
-      border-color: rgba(0, 242, 254, 0.3);
+      border-color: rgba(255, 209, 102, 0.35);
       background: rgba(30, 38, 54, 0.8);
     }
 
@@ -964,15 +1210,17 @@
       text-align: center;
       font-size: 13px;
       color: var(--text-muted);
-      border-top: 1px solid var(--card-border);
+      border-top: 1px solid rgba(255, 209, 102, 0.2);
       padding-top: 20px;
       width: 92%;
       max-width: 1200px;
+      position: relative;
+      z-index: 10;
     }
 
     @media (max-width: 768px) {
       header {
-        padding: 12px 16px;
+        padding: 24px 16px 12px;
         flex-direction: column;
         gap: 12px;
       }
@@ -996,12 +1244,34 @@
 </head>
 <body class="notranslate">
 
+  <!-- NIEVE NAVIDEÑA -->
+  <div class="snowflakes-layer" id="snowflakesLayer" aria-hidden="true"></div>
+
   <!-- HEADER -->
   <header class="notranslate">
+    <div class="xmas-lights" aria-hidden="true">
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+      <span class="nutcracker-bulb"></span>
+    </div>
+
     <div class="logo-container">
-      <img src="logo.png" alt="UTV Logo" class="logo-img" id="channelLogo" onerror="mostrarLogoFallback()">
-      <div class="logo-fallback" id="logoFallback">UTV</div>
+      <div class="logo-wrapper">
+        <span class="xmas-hat" aria-hidden="true">🎅</span>
+        <img src="logo.png" alt="UTV Logo" class="logo-img" id="channelLogo" onerror="mostrarLogoFallback()">
+        <div class="logo-fallback" id="logoFallback">UTV</div>
+      </div>
       <span class="channel-title">Televisión Digital</span>
+      <span class="widget-pill xmas-badge-pill">🎄 Especial Navidad</span>
     </div>
     
     <div class="header-status">
@@ -1018,10 +1288,6 @@
         <span id="textoClimaEncabezado">Asunción: Cargando...</span>
       </div>
       
-      <div class="widget-pill visitor-counter">
-        <i class="fas fa-eye"></i> <span id="contadorVisitas">1,425 vistas</span>
-      </div>
-      
       <div class="widget-pill live-indicator" id="indicadorHeaderLive">
         <span class="dot"></span> <span id="textoIndicadorHeader">EN VIVO</span>
       </div>
@@ -1030,6 +1296,59 @@
 
   <!-- CONTENEDOR PRINCIPAL -->
   <div class="main-container">
+
+    <!-- ÁRBOL ENCIMA AL MEDIO + CUENTAS REGRESIVAS AUTOMÁTICAS -->
+    <div class="countdown-section" aria-label="Cuentas regresivas festivas">
+      <div class="countdown-center-tree" aria-hidden="true">
+        <svg viewBox="0 0 64 92">
+          <rect x="27" y="74" width="10" height="12" rx="2" fill="#78350f" />
+          <polygon points="32,16 14,42 50,42" fill="#15803d" />
+          <polygon points="32,30 11,58 53,58" fill="#16a34a" />
+          <polygon points="32,45 8,75 56,75" fill="#22c55e" />
+          <path d="M 20,38 Q 32,44 44,38" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" />
+          <path d="M 15,54 Q 32,62 49,54" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" />
+          <circle class="tree-ornament" cx="25" cy="36" r="2.6" fill="#ff3b5c" style="animation-delay:0s;" />
+          <circle class="tree-ornament" cx="38" cy="37" r="2.6" fill="#38bdf8" style="animation-delay:0.4s;" />
+          <circle class="tree-ornament" cx="21" cy="52" r="2.8" fill="#ffd166" style="animation-delay:0.8s;" />
+          <circle class="tree-ornament" cx="33" cy="50" r="2.6" fill="#ff3b5c" style="animation-delay:1.2s;" />
+          <circle class="tree-ornament" cx="43" cy="53" r="2.8" fill="#00f2fe" style="animation-delay:0.2s;" />
+          <circle class="tree-ornament" cx="18" cy="68" r="2.8" fill="#ff3b5c" style="animation-delay:0.6s;" />
+          <circle class="tree-ornament" cx="32" cy="66" r="3" fill="#ffd166" style="animation-delay:1s;" />
+          <circle class="tree-ornament" cx="45" cy="69" r="2.8" fill="#38bdf8" style="animation-delay:1.4s;" />
+          <polygon class="tree-star" points="32,4 34.4,9.2 40,9.8 35.8,13.6 37,19.2 32,16.3 27,19.2 28.2,13.6 24,9.8 29.6,9.2" fill="#ffe680" stroke="#ffd166" stroke-width="0.8" />
+        </svg>
+      </div>
+
+      <div class="countdown-grid">
+        <div class="countdown-card xmas-card" id="cardNavidad">
+          <div class="countdown-top">
+            <div class="countdown-title">🎄 Cuenta Regresiva: Navidad</div>
+            <span class="countdown-target-label" id="fechaObjetivoNavidad">25 de diciembre</span>
+          </div>
+          <div class="countdown-units" id="unidadesNavidad">
+            <div class="countdown-unit"><span class="countdown-num" id="navidadDias">00</span><span class="countdown-lbl">Días</span></div>
+            <div class="countdown-unit"><span class="countdown-num" id="navidadHoras">00</span><span class="countdown-lbl">Horas</span></div>
+            <div class="countdown-unit"><span class="countdown-num" id="navidadMinutos">00</span><span class="countdown-lbl">Min</span></div>
+            <div class="countdown-unit"><span class="countdown-num" id="navidadSegundos">00</span><span class="countdown-lbl">Seg</span></div>
+          </div>
+          <div class="countdown-celebration" id="celebracionNavidad" style="display: none;">🎅 ¡Feliz Navidad te desea UTV! 🎄</div>
+        </div>
+
+        <div class="countdown-card newyear-card" id="cardAnoNuevo">
+          <div class="countdown-top">
+            <div class="countdown-title">🥂 Cuenta Regresiva: Año Nuevo</div>
+            <span class="countdown-target-label" id="fechaObjetivoAnoNuevo">1 de enero</span>
+          </div>
+          <div class="countdown-units" id="unidadesAnoNuevo">
+            <div class="countdown-unit"><span class="countdown-num" id="anoDias">00</span><span class="countdown-lbl">Días</span></div>
+            <div class="countdown-unit"><span class="countdown-num" id="anoHoras">00</span><span class="countdown-lbl">Horas</span></div>
+            <div class="countdown-unit"><span class="countdown-num" id="anoMinutos">00</span><span class="countdown-lbl">Min</span></div>
+            <div class="countdown-unit"><span class="countdown-num" id="anoSegundos">00</span><span class="countdown-lbl">Seg</span></div>
+          </div>
+          <div class="countdown-celebration" id="celebracionAnoNuevo" style="display: none;">🎆 ¡Feliz Año Nuevo te desea UTV! ✨</div>
+        </div>
+      </div>
+    </div>
 
     <div class="broadcast-layout">
       <div class="player-wrapper">
@@ -1043,16 +1362,16 @@
 
       <div class="live-chat-box">
         <div class="chat-header">
-          <i class="fas fa-comments"></i> Chat en Vivo UTV
+          <i class="fas fa-comments"></i> Chat en Vivo UTV ❄️
         </div>
         <div class="chat-messages" id="chatMessages">
           <div class="chat-msg">
             <div class="chat-user">Sistema</div>
-            <div>¡Bienvenidos a la transmisión oficial de UTV! Comenta con respeto.</div>
+            <div>¡Bienvenidos a la transmisión oficial de UTV! 🎄 Comenta con respeto.</div>
           </div>
           <div class="chat-msg">
             <div class="chat-user">Carlos_PY</div>
-            <div>¡Excelente señal hoy, saludos desde Asunción! 📺🔥</div>
+            <div>¡Excelente señal hoy, saludos desde Asunción! 📺🔥🎅</div>
           </div>
         </div>
         <div class="chat-input-area">
@@ -1126,7 +1445,7 @@
 
     <div class="card-panel">
       <div class="card-panel-title">
-        <i class="fab fa-whatsapp"></i> Mensajes y Saludos al Aire (WhatsApp)
+        <i class="fab fa-whatsapp"></i> Mensajes y Saludos al Aire (WhatsApp) 🎁
       </div>
       <p style="font-size: 13px; color: var(--text-muted);">Envía tu saludo, pedido musical o dedicatoria directamente al WhatsApp oficial del canal.</p>
       <div class="form-saludos">
@@ -1138,50 +1457,21 @@
       </div>
     </div>
 
-    <div class="weather-forecast-container">
-      <div class="weather-title">
-        <svg class="animated-weather-icon" viewBox="0 0 64 64">
-          <path class="animated-cloud-back" d="M 18,30 A 10,10 0 0,1 36,24 A 9,9 0 0,1 50,30 A 7,7 0 0,1 48,42 L 18,42 A 7,7 0 0,1 18,30 Z" fill="#94a3b8" />
-          <line class="animated-rain-1" x1="22" y1="46" x2="20" y2="54" stroke="#00f2fe" stroke-width="2.5" stroke-linecap="round" />
-          <line class="animated-rain-2" x1="32" y1="46" x2="30" y2="54" stroke="#00f2fe" stroke-width="2.5" stroke-linecap="round" />
-          <line class="animated-rain-3" x1="42" y1="46" x2="40" y2="54" stroke="#00f2fe" stroke-width="2.5" stroke-linecap="round" />
-        </svg>
-        <span>Pronóstico del Tiempo en Asunción (Próximos 3 Días)</span>
-      </div>
-      <div class="weather-days-grid" id="gridPronosticoDinamico">
-        <div class="weather-card">
-          <div class="weather-card-info">
-            <span class="weather-card-day">Jueves, 26 Nov</span>
-            <span class="weather-card-desc">Soleado</span>
-          </div>
-          <span class="weather-card-temps">33°C / 22°C</span>
-        </div>
-        <div class="weather-card">
-          <div class="weather-card-info">
-            <span class="weather-card-day">Viernes, 27 Nov</span>
-            <span class="weather-card-desc">Parcialmente Nublado</span>
-          </div>
-          <span class="weather-card-temps">32°C / 21°C</span>
-        </div>
-        <div class="weather-card">
-          <div class="weather-card-info">
-            <span class="weather-card-day">Sábado, 28 Nov</span>
-            <span class="weather-card-desc">Caluroso</span>
-          </div>
-          <span class="weather-card-temps">35°C / 23°C</span>
-        </div>
-      </div>
-    </div>
-
     <div>
       <div class="section-header">
         <div class="section-title">
-          <i class="fas fa-tv"></i> Guía de Programación
+          <i class="fas fa-tv"></i> Guía de Programación 🎄
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnLunes30" onclick="mostrarDia('lunes30')">
-            <i class="fas fa-calendar-day"></i> Lunes 30 Noviembre 2026
+          <button class="tab-btn active" id="btnMartes1" onclick="mostrarDia('martes1')">
+            <i class="fas fa-calendar-day"></i> Martes 1 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnMiercoles2" onclick="mostrarDia('miercoles2')">
+            <i class="fas fa-calendar-day"></i> Miércoles 2 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnJueves3" onclick="mostrarDia('jueves3')">
+            <i class="fas fa-calendar-day"></i> Jueves 3 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1190,11 +1480,133 @@
     </div>
 
     <footer>
-      &copy; 2026 - 2030 UTV - Televisión Digital Oficial. Todos los derechos reservados.
+      🎄 &copy; 2026 - 2030 UTV - Televisión Digital Oficial. Todos los derechos reservados. ✨
     </footer>
   </div>
 
   <script class="notranslate">
+    function crearCoposNavidenos() {
+      var layer = document.getElementById("snowflakesLayer");
+      if (!layer) return;
+      var cantidad = 24;
+      for (var i = 0; i < cantidad; i++) {
+        var copo = document.createElement("span");
+        copo.className = "snowflake";
+        copo.textContent = (i % 4 === 0) ? "✦" : "❄";
+        copo.style.left = (Math.random() * 100) + "%";
+        copo.style.fontSize = (10 + Math.random() * 10) + "px";
+        var duracion = 9 + Math.random() * 11;
+        copo.style.animationDuration = duracion + "s";
+        copo.style.animationDelay = (-Math.random() * duracion) + "s";
+        layer.appendChild(copo);
+      }
+    }
+
+    function formatearDosDigitos(num) {
+      var n = parseInt(num, 10);
+      if (!isFinite(n) || n < 0) n = 0;
+      return n < 10 ? "0" + n : String(n);
+    }
+
+    function obtenerProximoEventoAnual(ahora, mesIndice, diaMes) {
+      var anioActual = ahora.getFullYear();
+      var inicioHoy = new Date(anioActual, ahora.getMonth(), ahora.getDate(), 0, 0, 0, 0);
+      var inicioEventoEsteAnio = new Date(anioActual, mesIndice, diaMes, 0, 0, 0, 0);
+      var finEventoEsteAnio = new Date(anioActual, mesIndice, diaMes, 23, 59, 59, 999);
+
+      if (inicioHoy.getTime() === inicioEventoEsteAnio.getTime() && ahora.getTime() <= finEventoEsteAnio.getTime()) {
+        return {
+          esHoy: true,
+          objetivo: inicioEventoEsteAnio,
+          anioObjetivo: anioActual
+        };
+      }
+
+      if (ahora.getTime() < inicioEventoEsteAnio.getTime()) {
+        return {
+          esHoy: false,
+          objetivo: inicioEventoEsteAnio,
+          anioObjetivo: anioActual
+        };
+      }
+
+      return {
+        esHoy: false,
+        objetivo: new Date(anioActual + 1, mesIndice, diaMes, 0, 0, 0, 0),
+        anioObjetivo: anioActual + 1
+      };
+    }
+
+    function actualizarUnContador(config) {
+      var ahora = new Date();
+      if (!(ahora instanceof Date) || !isFinite(ahora.getTime())) return;
+
+      var info = obtenerProximoEventoAnual(ahora, config.mesIndice, config.diaMes);
+      var elFechaObj = document.getElementById(config.idFechaObjetivo);
+      var elUnidades = document.getElementById(config.idUnidades);
+      var elCelebracion = document.getElementById(config.idCelebracion);
+
+      if (elFechaObj) {
+        elFechaObj.textContent = config.diaMes + " de " + config.nombreMes + " " + info.anioObjetivo;
+      }
+
+      if (info.esHoy) {
+        if (elUnidades) elUnidades.style.display = "none";
+        if (elCelebracion) elCelebracion.style.display = "block";
+        return;
+      }
+
+      if (elUnidades) elUnidades.style.display = "grid";
+      if (elCelebracion) elCelebracion.style.display = "none";
+
+      var diffMs = info.objetivo.getTime() - ahora.getTime();
+      if (!isFinite(diffMs) || diffMs < 0) diffMs = 0;
+
+      var totalSegundos = Math.floor(diffMs / 1000);
+      var dias = Math.floor(totalSegundos / 86400);
+      var horas = Math.floor((totalSegundos % 86400) / 3600);
+      var minutos = Math.floor((totalSegundos % 3600) / 60);
+      var segundos = totalSegundos % 60;
+
+      var elDias = document.getElementById(config.idDias);
+      var elHoras = document.getElementById(config.idHoras);
+      var elMinutos = document.getElementById(config.idMinutos);
+      var elSegundos = document.getElementById(config.idSegundos);
+
+      if (elDias) elDias.textContent = dias < 100 ? formatearDosDigitos(dias) : String(dias);
+      if (elHoras) elHoras.textContent = formatearDosDigitos(horas);
+      if (elMinutos) elMinutos.textContent = formatearDosDigitos(minutos);
+      if (elSegundos) elSegundos.textContent = formatearDosDigitos(segundos);
+    }
+
+    function actualizarCuentasRegresivas() {
+      actualizarUnContador({
+        mesIndice: 11,
+        diaMes: 25,
+        nombreMes: "diciembre",
+        idFechaObjetivo: "fechaObjetivoNavidad",
+        idUnidades: "unidadesNavidad",
+        idCelebracion: "celebracionNavidad",
+        idDias: "navidadDias",
+        idHoras: "navidadHoras",
+        idMinutos: "navidadMinutos",
+        idSegundos: "navidadSegundos"
+      });
+
+      actualizarUnContador({
+        mesIndice: 0,
+        diaMes: 1,
+        nombreMes: "enero",
+        idFechaObjetivo: "fechaObjetivoAnoNuevo",
+        idUnidades: "unidadesAnoNuevo",
+        idCelebracion: "celebracionAnoNuevo",
+        idDias: "anoDias",
+        idHoras: "anoHoras",
+        idMinutos: "anoMinutos",
+        idSegundos: "anoSegundos"
+      });
+    }
+
     var CLAVE_ENCUESTA = "utv_encuesta_activa_v1";
     var CLAVE_ADMIN_ENCUESTA = "UltraTv2025";
     var adminEncuestaHabilitado = false;
@@ -1495,7 +1907,7 @@
     }
 
     function actualizarClimaAutomatico() {
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=-25.2865&longitude=-57.6331&current_weather=true')
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=-25.2865&longitude=-57.6331&current_weather=true&daily=temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=America%2FAsuncion')
         .then(function(response) { return response.json(); })
         .then(function(data) {
           if (data && data.current_weather) {
@@ -1509,35 +1921,40 @@
         .catch(function(err) {
           console.log("Error al actualizar clima:", err);
           var elClima = document.getElementById("textoClimaEncabezado");
-          if (elClima) {
+          if (elClima && elClima.textContent.indexOf("Cargando") !== -1) {
             elClima.textContent = "Asunción: 28.5°C";
           }
         });
     }
 
-    function iniciarContadorVistas() {
-      var vistasActuales = 5045;
-      var elVistas = document.getElementById("contadorVisitas");
-      if (!elVistas) return;
-
-      setInterval(function() {
-        if (Math.random() > 0.4) {
-          vistasActuales += Math.floor(Math.random() * 3) + 1;
-          elVistas.textContent = vistasActuales.toLocaleString() + " vistas";
-        }
-      }, 12000);
-    }
-
-    var programacionLunes30 = [
-      { hora: "16:00", fin: "18:43", titulo: "Especial Concert : Soda Stereo", categoria: "musical" },
-      { hora: "18:43", fin: "19:21", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
-      { hora: "19:21", fin: "20:18", titulo: "Serie Temporada 3: Juegos de Tronos", categoria: "serie" },
-      { hora: "20:18", fin: "22:14", titulo: "Pelicula: Madame Web", categoria: "pelicula" },
-      { hora: "22:14", fin: "23:05", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "23:05", fin: "16:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    var programacionMartes1 = [
+      { hora: "17:00", fin: "18:00", titulo: "Especial : Dj Victor Aguero - Wham “George Michael”", categoria: "musical" },
+      { hora: "18:00", fin: "18:33", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
+      { hora: "18:33", fin: "19:26", titulo: "Serie Temporada 3: Juegos de Tronos", categoria: "serie" },
+      { hora: "19:26", fin: "21:10", titulo: "Pelicula : Disco Ibiza, Locomia", categoria: "pelicula" },
+      { hora: "21:10", fin: "22:01", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "22:01", fin: "16:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "lunes30";
+    var programacionMiercoles2 = [
+      { hora: "16:00", fin: "17:53", titulo: "Especial : Dj Victor Aguero Especial Alan Walker", categoria: "musical" },
+      { hora: "17:53", fin: "18:26", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
+      { hora: "18:26", fin: "19:24", titulo: "Serie Temporada 3: Juegos de Tronos", categoria: "serie" },
+      { hora: "19:24", fin: "21:07", titulo: "Pelicula: El Exorcista del Papa", categoria: "pelicula" },
+      { hora: "21:07", fin: "21:58", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "21:58", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var programacionJueves3 = [
+      { hora: "16:30", fin: "18:00", titulo: "Especial : Dj Victor Aguero Especial Dance 90 Megamix", categoria: "musical" },
+      { hora: "18:00", fin: "18:38", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
+      { hora: "18:38", fin: "19:34", titulo: "Serie Temporada 3: Juegos de Tronos", categoria: "serie" },
+      { hora: "19:34", fin: "21:28", titulo: "Pelicula: El Corredor del Laberinto", categoria: "pelicula" },
+      { hora: "21:28", fin: "22:16", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "22:16", fin: "16:29", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "martes1";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -1574,11 +1991,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnLun = document.getElementById("btnLunes30");
+      var btnMar = document.getElementById("btnMartes1");
+      var btnMie = document.getElementById("btnMiercoles2");
+      var btnJue = document.getElementById("btnJueves3");
 
-      if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes30" ? " active" : "");
+      if (btnMar) btnMar.className = "tab-btn" + (dia === "martes1" ? " active" : "");
+      if (btnMie) btnMie.className = "tab-btn" + (dia === "miercoles2" ? " active" : "");
+      if (btnJue) btnJue.className = "tab-btn" + (dia === "jueves3" ? " active" : "");
 
-      var lista = programacionLunes30;
+      var lista = programacionMartes1;
+      if (dia === "miercoles2") lista = programacionMiercoles2;
+      if (dia === "jueves3") lista = programacionJueves3;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -1587,7 +2010,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "lunes30" && diaSemana === 1);
+      var esHoy = (dia === "martes1" && diaSemana === 2) || (dia === "miercoles2" && diaSemana === 3) || (dia === "jueves3" && diaSemana === 4);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -1674,18 +2097,23 @@
     }
 
     window.onload = function() {
+      crearCoposNavidenos();
+      actualizarCuentasRegresivas();
+      setInterval(actualizarCuentasRegresivas, 1000);
+
       actualizarReloj();
       setInterval(actualizarReloj, 1000);
       
       actualizarClimaAutomatico();
       setInterval(actualizarClimaAutomatico, 600000);
 
-      iniciarContadorVistas();
       iniciarPlayer();
-      mostrarDia('lunes30');
+      mostrarDia('martes1');
       
       setInterval(function() {
-        if (diaActual === 'lunes30') mostrarDia('lunes30');
+        if (diaActual === 'martes1') mostrarDia('martes1');
+        else if (diaActual === 'miercoles2') mostrarDia('miercoles2');
+        else if (diaActual === 'jueves3') mostrarDia('jueves3');
       }, 60000);
     };
   </script>
