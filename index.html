@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnJueves3" onclick="mostrarDia('jueves3')">
-            <i class="fas fa-calendar-day"></i> Jueves 3 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnViernes4" onclick="mostrarDia('viernes4')">
+          <button class="tab-btn active" id="btnViernes4" onclick="mostrarDia('viernes4')">
             <i class="fas fa-calendar-day"></i> Viernes 4 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnSabado5" onclick="mostrarDia('sabado5')">
             <i class="fas fa-calendar-day"></i> Sábado 5 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnDomingo6" onclick="mostrarDia('domingo6')">
+            <i class="fas fa-calendar-day"></i> Domingo 6 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1907,7 +1907,7 @@
     }
 
     function actualizarClimaAutomatico() {
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=-25.2865&longitude=-57.6331&current_weather=true&daily=temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=America%2FAsuncion')
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=-25.2865&longitude=-57.6331&current_weather=true&timezone=America%2FAsuncion')
         .then(function(response) { return response.json(); })
         .then(function(data) {
           if (data && data.current_weather) {
@@ -1926,15 +1926,6 @@
           }
         });
     }
-
-    var programacionJueves3 = [
-      { hora: "16:30", fin: "18:00", titulo: "Especial : Dj Victor Aguero Especial Dance 90 Megamix", categoria: "musical" },
-      { hora: "18:00", fin: "18:38", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
-      { hora: "18:38", fin: "19:34", titulo: "Serie Temporada 3: Juegos de Tronos", categoria: "serie" },
-      { hora: "19:34", fin: "21:28", titulo: "Pelicula: El Corredor del Laberinto", categoria: "pelicula" },
-      { hora: "21:28", fin: "22:16", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "22:16", fin: "16:29", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
 
     var programacionViernes4 = [
       { hora: "16:00", fin: "18:00", titulo: "Especial : Dj Victor Aguero Especial EDM Megamix", categoria: "musical" },
@@ -1956,7 +1947,19 @@
       { hora: "20:57", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "jueves3";
+    var programacionDomingo6 = [
+      { hora: "12:00", fin: "13:14", titulo: "Anime: Dragon Ball", categoria: "animacion" },
+      { hora: "13:14", fin: "15:04", titulo: "Pelicula: De Tonta ,Nada", categoria: "pelicula" },
+      { hora: "15:04", fin: "16:05", titulo: "Especial : Victor Aguero - Variados Rock", categoria: "musical" },
+      { hora: "16:05", fin: "16:51", titulo: "Santa Misa", categoria: "religioso" },
+      { hora: "16:51", fin: "17:23", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
+      { hora: "17:23", fin: "18:31", titulo: "Series Temporada 1 : Hannah Montana", categoria: "serie" },
+      { hora: "18:31", fin: "20:20", titulo: "Documental : Pele", categoria: "general" },
+      { hora: "20:20", fin: "22:27", titulo: "Pelicula: Star Wars Episodio 5 El Imperio Contraataca", categoria: "pelicula" },
+      { hora: "22:27", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "viernes4";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -1993,17 +1996,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnJue = document.getElementById("btnJueves3");
       var btnVie = document.getElementById("btnViernes4");
       var btnSab = document.getElementById("btnSabado5");
+      var btnDom = document.getElementById("btnDomingo6");
 
-      if (btnJue) btnJue.className = "tab-btn" + (dia === "jueves3" ? " active" : "");
       if (btnVie) btnVie.className = "tab-btn" + (dia === "viernes4" ? " active" : "");
       if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado5" ? " active" : "");
+      if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo6" ? " active" : "");
 
-      var lista = programacionJueves3;
-      if (dia === "viernes4") lista = programacionViernes4;
+      var lista = programacionViernes4;
       if (dia === "sabado5") lista = programacionSabado5;
+      if (dia === "domingo6") lista = programacionDomingo6;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2012,7 +2015,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "jueves3" && diaSemana === 4) || (dia === "viernes4" && diaSemana === 5) || (dia === "sabado5" && diaSemana === 6);
+      var esHoy = (dia === "viernes4" && diaSemana === 5) || (dia === "sabado5" && diaSemana === 6) || (dia === "domingo6" && diaSemana === 0);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2110,12 +2113,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('jueves3');
+      mostrarDia('viernes4');
       
       setInterval(function() {
-        if (diaActual === 'jueves3') mostrarDia('jueves3');
-        else if (diaActual === 'viernes4') mostrarDia('viernes4');
+        if (diaActual === 'viernes4') mostrarDia('viernes4');
         else if (diaActual === 'sabado5') mostrarDia('sabado5');
+        else if (diaActual === 'domingo6') mostrarDia('domingo6');
       }, 60000);
     };
   </script>
