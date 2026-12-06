@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnSabado5" onclick="mostrarDia('sabado5')">
-            <i class="fas fa-calendar-day"></i> Sábado 5 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnDomingo6" onclick="mostrarDia('domingo6')">
+          <button class="tab-btn active" id="btnDomingo6" onclick="mostrarDia('domingo6')">
             <i class="fas fa-calendar-day"></i> Domingo 6 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnLunes7" onclick="mostrarDia('lunes7')">
             <i class="fas fa-calendar-day"></i> Lunes 7 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnMartes8" onclick="mostrarDia('martes8')">
+            <i class="fas fa-calendar-day"></i> Martes 8 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1927,17 +1927,6 @@
         });
     }
 
-    var programacionSabado5 = [
-      { hora: "12:00", fin: "12:49", titulo: "Serie Comedia: Los Tres Chiflados", categoria: "serie" },
-      { hora: "12:49", fin: "14:03", titulo: "Anime: Dragon Ball", categoria: "animacion" },
-      { hora: "14:03", fin: "15:59", titulo: "Pelicula: Assassins Creed", categoria: "pelicula" },
-      { hora: "15:59", fin: "17:06", titulo: "Especial : Retros", categoria: "musical" },
-      { hora: "17:06", fin: "17:44", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
-      { hora: "17:44", fin: "18:52", titulo: "Series Temporada 2 : Hanna Montana", categoria: "serie" },
-      { hora: "18:52", fin: "20:57", titulo: "Pelicula: Star Wars Episodio 4 Una Nueva Esperanza", categoria: "pelicula" },
-      { hora: "20:57", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionDomingo6 = [
       { hora: "12:00", fin: "13:14", titulo: "Anime: Dragon Ball", categoria: "animacion" },
       { hora: "13:14", fin: "15:04", titulo: "Pelicula: De Tonta ,Nada", categoria: "pelicula" },
@@ -1959,7 +1948,16 @@
       { hora: "22:08", fin: "16:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "sabado5";
+    var programacionMartes8 = [
+      { hora: "17:00", fin: "18:00", titulo: "Especial : Pop Megamix", categoria: "musical" },
+      { hora: "18:00", fin: "18:33", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
+      { hora: "18:33", fin: "19:31", titulo: "Serie Temporada 4: Juegos de Tronos", categoria: "serie" },
+      { hora: "19:31", fin: "21:53", titulo: "Pelicula: Pobres Criaturas", categoria: "pelicula" },
+      { hora: "21:53", fin: "22:43", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "22:43", fin: "16:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "domingo6";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -1996,17 +1994,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnSab = document.getElementById("btnSabado5");
       var btnDom = document.getElementById("btnDomingo6");
       var btnLun = document.getElementById("btnLunes7");
+      var btnMar = document.getElementById("btnMartes8");
 
-      if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado5" ? " active" : "");
       if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo6" ? " active" : "");
       if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes7" ? " active" : "");
+      if (btnMar) btnMar.className = "tab-btn" + (dia === "martes8" ? " active" : "");
 
-      var lista = programacionSabado5;
-      if (dia === "domingo6") lista = programacionDomingo6;
+      var lista = programacionDomingo6;
       if (dia === "lunes7") lista = programacionLunes7;
+      if (dia === "martes8") lista = programacionMartes8;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2015,7 +2013,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "sabado5" && diaSemana === 6) || (dia === "domingo6" && diaSemana === 0) || (dia === "lunes7" && diaSemana === 1);
+      var esHoy = (dia === "domingo6" && diaSemana === 0) || (dia === "lunes7" && diaSemana === 1) || (dia === "martes8" && diaSemana === 2);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2113,12 +2111,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('sabado5');
+      mostrarDia('domingo6');
       
       setInterval(function() {
-        if (diaActual === 'sabado5') mostrarDia('sabado5');
-        else if (diaActual === 'domingo6') mostrarDia('domingo6');
+        if (diaActual === 'domingo6') mostrarDia('domingo6');
         else if (diaActual === 'lunes7') mostrarDia('lunes7');
+        else if (diaActual === 'martes8') mostrarDia('martes8');
       }, 60000);
     };
   </script>
