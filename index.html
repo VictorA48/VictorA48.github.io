@@ -401,6 +401,28 @@
       z-index: 10;
     }
 
+    /* Aviso de inconvenientes técnicos */
+    .technical-notice-banner {
+      background: linear-gradient(90deg, rgba(255, 42, 95, 0.18), rgba(255, 209, 102, 0.12), rgba(255, 42, 95, 0.18));
+      border: 1px solid rgba(255, 42, 95, 0.55);
+      border-left: 5px solid var(--live-red);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .technical-notice-banner i {
+      color: var(--xmas-gold);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
     /* Bloque de cuentas regresivas con arbolito encima al medio */
     .countdown-section {
       display: flex;
@@ -1297,6 +1319,12 @@
   <!-- CONTENEDOR PRINCIPAL -->
   <div class="main-container">
 
+    <!-- AVISO DE INCONVENIENTES TÉCNICOS -->
+    <div class="technical-notice-banner" id="avisoTecnico" role="alert">
+      <i class="fas fa-triangle-exclamation"></i>
+      <span>por inconvenientes tecnicos hoy estamos fuera de tranmision ,en la brevedad volveremos al aire</span>
+    </div>
+
     <!-- ÁRBOL ENCIMA AL MEDIO + CUENTAS REGRESIVAS AUTOMÁTICAS -->
     <div class="countdown-section" aria-label="Cuentas regresivas festivas">
       <div class="countdown-center-tree" aria-hidden="true">
@@ -1957,10 +1985,11 @@
       { hora: "15:00", fin: "16:00", titulo: "Especial : Disco Megamix", categoria: "musical" },
       { hora: "16:00", fin: "17:35", titulo: "Pelicula Clasicas : Flashdance “1983”", categoria: "pelicula" },
       { hora: "17:35", fin: "18:08", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
-      { hora: "18:08", fin: "19:01", titulo: "Serie Temporada 4 : Juegos de Tronos", categoria: "serie" },
+      { hora: "18:08", fin: "19:01", titulo: "Serie Temporada 4: Juegos de Tronos", categoria: "serie" },
       { hora: "19:01", fin: "20:30", titulo: "Pelicula : Hermanos", categoria: "pelicula" },
       { hora: "20:30", fin: "21:21", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "21:21", fin: "14:59", titulo: "Fin de la Transmisión", categoria: "general" }
+      { hora: "21:21", fin: "22:00", titulo: "Para Finalizar VideoClips Musicales", categoria: "musical" },
+      { hora: "22:00", fin: "14:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
     var diaActual = "lunes7";
