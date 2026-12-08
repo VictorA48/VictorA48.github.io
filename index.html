@@ -1322,7 +1322,7 @@
     <!-- AVISO DE INCONVENIENTES TÉCNICOS -->
     <div class="technical-notice-banner" id="avisoTecnico" role="alert">
       <i class="fas fa-triangle-exclamation"></i>
-      <span>por inconvenientes tecnicos hoy estamos fuera de tranmision ,en la brevedad volveremos al aire</span>
+      <span>Volveremos al Aire luego de los Inconvenientes Tecnicos</span>
     </div>
 
     <!-- ÁRBOL ENCIMA AL MEDIO + CUENTAS REGRESIVAS AUTOMÁTICAS -->
@@ -1492,14 +1492,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnLunes7" onclick="mostrarDia('lunes7')">
-            <i class="fas fa-calendar-day"></i> Lunes 7 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnMartes8" onclick="mostrarDia('martes8')">
+          <button class="tab-btn active" id="btnMartes8" onclick="mostrarDia('martes8')">
             <i class="fas fa-calendar-day"></i> Martes 8 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnMiercoles9" onclick="mostrarDia('miercoles9')">
             <i class="fas fa-calendar-day"></i> Miércoles 9 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnJueves10" onclick="mostrarDia('jueves10')">
+            <i class="fas fa-calendar-day"></i> Jueves 10 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1963,22 +1963,13 @@
         });
     }
 
-    var programacionLunes7 = [
-      { hora: "17:00", fin: "18:00", titulo: "Especial Concert : Boney M", categoria: "musical" },
-      { hora: "18:00", fin: "18:38", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
-      { hora: "18:38", fin: "19:41", titulo: "Serie Temporada 3: Juegos de Tronos", categoria: "serie" },
-      { hora: "19:41", fin: "21:19", titulo: "Pelicula: El Gordo y el Flaco", categoria: "pelicula" },
-      { hora: "21:19", fin: "22:08", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "22:08", fin: "16:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionMartes8 = [
-      { hora: "17:00", fin: "18:00", titulo: "Especial : Pop Megamix", categoria: "musical" },
-      { hora: "18:00", fin: "18:33", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
-      { hora: "18:33", fin: "19:31", titulo: "Serie Temporada 4: Juegos de Tronos", categoria: "serie" },
-      { hora: "19:31", fin: "21:53", titulo: "Pelicula: Pobres Criaturas", categoria: "pelicula" },
-      { hora: "21:53", fin: "22:43", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "22:43", fin: "16:59", titulo: "Fin de la Transmisión", categoria: "general" }
+      { hora: "13:30", fin: "15:31", titulo: "Especial Musical : Boney M / Megamix Pop", categoria: "musical" },
+      { hora: "15:31", fin: "16:05", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
+      { hora: "16:05", fin: "18:06", titulo: "Series Temporada 3 : Juegos de Tronos", categoria: "serie" },
+      { hora: "18:06", fin: "20:28", titulo: "Pelicula: Pobre Criaturas", categoria: "pelicula" },
+      { hora: "20:28", fin: "22:06", titulo: "Serie : La Tierra Prometida", categoria: "serie" },
+      { hora: "22:06", fin: "13:29", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
     var programacionMiercoles9 = [
@@ -1992,7 +1983,16 @@
       { hora: "22:00", fin: "14:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "lunes7";
+    var programacionJueves10 = [
+      { hora: "16:00", fin: "18:04", titulo: "Especial Concert : Dj Bobo", categoria: "musical" },
+      { hora: "18:04", fin: "18:42", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
+      { hora: "18:42", fin: "19:39", titulo: "Serie Temporada 4: Juegos de Tronos", categoria: "serie" },
+      { hora: "19:39", fin: "21:19", titulo: "Pelicula: Algo Embarazada", categoria: "pelicula" },
+      { hora: "21:19", fin: "22:09", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "22:09", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "martes8";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2029,17 +2029,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnLun = document.getElementById("btnLunes7");
       var btnMar = document.getElementById("btnMartes8");
       var btnMie = document.getElementById("btnMiercoles9");
+      var btnJue = document.getElementById("btnJueves10");
 
-      if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes7" ? " active" : "");
       if (btnMar) btnMar.className = "tab-btn" + (dia === "martes8" ? " active" : "");
       if (btnMie) btnMie.className = "tab-btn" + (dia === "miercoles9" ? " active" : "");
+      if (btnJue) btnJue.className = "tab-btn" + (dia === "jueves10" ? " active" : "");
 
-      var lista = programacionLunes7;
-      if (dia === "martes8") lista = programacionMartes8;
+      var lista = programacionMartes8;
       if (dia === "miercoles9") lista = programacionMiercoles9;
+      if (dia === "jueves10") lista = programacionJueves10;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2048,7 +2048,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "lunes7" && diaSemana === 1) || (dia === "martes8" && diaSemana === 2) || (dia === "miercoles9" && diaSemana === 3);
+      var esHoy = (dia === "martes8" && diaSemana === 2) || (dia === "miercoles9" && diaSemana === 3) || (dia === "jueves10" && diaSemana === 4);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2146,12 +2146,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('lunes7');
+      mostrarDia('martes8');
       
       setInterval(function() {
-        if (diaActual === 'lunes7') mostrarDia('lunes7');
-        else if (diaActual === 'martes8') mostrarDia('martes8');
+        if (diaActual === 'martes8') mostrarDia('martes8');
         else if (diaActual === 'miercoles9') mostrarDia('miercoles9');
+        else if (diaActual === 'jueves10') mostrarDia('jueves10');
       }, 60000);
     };
   </script>
