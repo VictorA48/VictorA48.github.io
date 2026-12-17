@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnMiercoles16" onclick="mostrarDia('miercoles16')">
-            <i class="fas fa-calendar-day"></i> Miercoles 16 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnJueves17" onclick="mostrarDia('jueves17')">
+          <button class="tab-btn active" id="btnJueves17" onclick="mostrarDia('jueves17')">
             <i class="fas fa-calendar-day"></i> Jueves 17 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnViernes18" onclick="mostrarDia('viernes18')">
             <i class="fas fa-calendar-day"></i> Viernes 18 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnSabado19" onclick="mostrarDia('sabado19')">
+            <i class="fas fa-calendar-day"></i> Sabado 19 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,16 +1935,6 @@
         });
     }
 
-    var programacionMiercoles16 = [
-      { hora: "15:00", fin: "16:08", titulo: "Especial : Pop Variados", categoria: "musical" },
-      { hora: "16:08", fin: "17:40", titulo: "Pelicula Clasicas : Pesadilla en la Calle Elm “1984”", categoria: "pelicula" },
-      { hora: "17:40", fin: "18:13", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
-      { hora: "18:13", fin: "19:04", titulo: "Serie Temporada 4 : Juegos de Tronos", categoria: "serie" },
-      { hora: "19:04", fin: "20:57", titulo: "Pelicula : Wonder", categoria: "pelicula" },
-      { hora: "20:57", fin: "21:50", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "21:50", fin: "14:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionJueves17 = [
       { hora: "16:00", fin: "17:12", titulo: "Especial : Ministry Of Sound “Graphics”", categoria: "musical" },
       { hora: "17:12", fin: "17:51", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
@@ -1963,7 +1953,24 @@
       { hora: "21:17", fin: "15:59", titulo: "Fin de la Transmisión (Volvemos a las 01:00 Horas) Transmision Especial Continua", categoria: "general" }
     ];
 
-    var diaActual = "miercoles16";
+    var programacionSabado19 = [
+      { hora: "01:00", fin: "02:14", titulo: "Especial Concert : Above & Beyond", categoria: "musical" },
+      { hora: "02:14", fin: "05:16", titulo: "Especial Concert : Defqon 1", categoria: "musical" },
+      { hora: "05:16", fin: "06:53", titulo: "Pelicula : El Mejor de la Nieve", categoria: "pelicula" },
+      { hora: "06:53", fin: "08:51", titulo: "Especial Concert : Adam Beyer", categoria: "musical" },
+      { hora: "08:51", fin: "10:56", titulo: "Especial : VideoClips 90 Eurodance", categoria: "musical" },
+      { hora: "10:56", fin: "12:34", titulo: "Pelicula: Super Mario Galaxy La Pelicula", categoria: "pelicula" },
+      { hora: "12:34", fin: "13:22", titulo: "Comedia : Los Tres Chiflados", categoria: "general" },
+      { hora: "13:22", fin: "14:36", titulo: "Anime : Dragon Ball", categoria: "animacion" },
+      { hora: "14:36", fin: "16:38", titulo: "Pelicula : Sonic 2 La Pelicula", categoria: "pelicula" },
+      { hora: "16:38", fin: "17:16", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
+      { hora: "17:16", fin: "18:24", titulo: "Series Temporada 3 Hannah Montana", categoria: "serie" },
+      { hora: "18:24", fin: "19:30", titulo: "Especial : Culture Beat", categoria: "musical" },
+      { hora: "19:30", fin: "21:53", titulo: "Pelicula : Star Wars Episodio 2 El Ataque de los Clones", categoria: "pelicula" },
+      { hora: "21:53", fin: "00:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "jueves17";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2000,17 +2007,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnMie = document.getElementById("btnMiercoles16");
       var btnJue = document.getElementById("btnJueves17");
       var btnVie = document.getElementById("btnViernes18");
+      var btnSab = document.getElementById("btnSabado19");
 
-      if (btnMie) btnMie.className = "tab-btn" + (dia === "miercoles16" ? " active" : "");
       if (btnJue) btnJue.className = "tab-btn" + (dia === "jueves17" ? " active" : "");
       if (btnVie) btnVie.className = "tab-btn" + (dia === "viernes18" ? " active" : "");
+      if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado19" ? " active" : "");
 
-      var lista = programacionMiercoles16;
-      if (dia === "jueves17") lista = programacionJueves17;
+      var lista = programacionJueves17;
       if (dia === "viernes18") lista = programacionViernes18;
+      if (dia === "sabado19") lista = programacionSabado19;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2019,7 +2026,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "miercoles16" && diaSemana === 3) || (dia === "jueves17" && diaSemana === 4) || (dia === "viernes18" && diaSemana === 5);
+      var esHoy = (dia === "jueves17" && diaSemana === 4) || (dia === "viernes18" && diaSemana === 5) || (dia === "sabado19" && diaSemana === 6);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2117,12 +2124,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('miercoles16');
+      mostrarDia('jueves17');
       
       setInterval(function() {
-        if (diaActual === 'miercoles16') mostrarDia('miercoles16');
-        else if (diaActual === 'jueves17') mostrarDia('jueves17');
+        if (diaActual === 'jueves17') mostrarDia('jueves17');
         else if (diaActual === 'viernes18') mostrarDia('viernes18');
+        else if (diaActual === 'sabado19') mostrarDia('sabado19');
       }, 60000);
     };
   </script>
