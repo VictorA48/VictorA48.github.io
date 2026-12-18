@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnJueves17" onclick="mostrarDia('jueves17')">
-            <i class="fas fa-calendar-day"></i> Jueves 17 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnViernes18" onclick="mostrarDia('viernes18')">
+          <button class="tab-btn active" id="btnViernes18" onclick="mostrarDia('viernes18')">
             <i class="fas fa-calendar-day"></i> Viernes 18 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnSabado19" onclick="mostrarDia('sabado19')">
             <i class="fas fa-calendar-day"></i> Sabado 19 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnDomingo20" onclick="mostrarDia('domingo20')">
+            <i class="fas fa-calendar-day"></i> Domingo 20 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,19 +1935,10 @@
         });
     }
 
-    var programacionJueves17 = [
-      { hora: "16:00", fin: "17:12", titulo: "Especial : Ministry Of Sound “Graphics”", categoria: "musical" },
-      { hora: "17:12", fin: "17:51", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
-      { hora: "17:51", fin: "19:35", titulo: "Series Temporada 4 : Juego de Tronos", categoria: "serie" },
-      { hora: "19:35", fin: "21:49", titulo: "Pelicula : Ghostbusters “2016”", categoria: "pelicula" },
-      { hora: "21:49", fin: "22:40", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "22:40", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionViernes18 = [
       { hora: "16:00", fin: "17:12", titulo: "Especial Concert : Oliver Heldens", categoria: "musical" },
       { hora: "17:12", fin: "17:45", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
-      { hora: "17:45", fin: "18:35", titulo: "Serie Temporada 4 : Juegos de Tronos", categoria: "serie" },
+      { hora: "17:45", fin: "18:35", titulo: "Serie Temporada 4: Juegos de Tronos", categoria: "serie" },
       { hora: "18:35", fin: "20:27", titulo: "Pelicula : La Barberia 3 El Siguiente Corte", categoria: "pelicula" },
       { hora: "20:27", fin: "21:17", titulo: "Series : La Tierra Prometida", categoria: "serie" },
       { hora: "21:17", fin: "15:59", titulo: "Fin de la Transmisión (Volvemos a las 01:00 Horas) Transmision Especial Continua", categoria: "general" }
@@ -1960,7 +1951,7 @@
       { hora: "06:53", fin: "08:51", titulo: "Especial Concert : Adam Beyer", categoria: "musical" },
       { hora: "08:51", fin: "10:56", titulo: "Especial : VideoClips 90 Eurodance", categoria: "musical" },
       { hora: "10:56", fin: "12:34", titulo: "Pelicula: Super Mario Galaxy La Pelicula", categoria: "pelicula" },
-      { hora: "12:34", fin: "13:22", titulo: "Comedia : Los Tres Chiflados", categoria: "general" },
+      { hora: "12:34", fin: "13:22", titulo: "Comedia : Los Tres Chiflados", categoria: "pelicula" },
       { hora: "13:22", fin: "14:36", titulo: "Anime : Dragon Ball", categoria: "animacion" },
       { hora: "14:36", fin: "16:38", titulo: "Pelicula : Sonic 2 La Pelicula", categoria: "pelicula" },
       { hora: "16:38", fin: "17:16", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
@@ -1970,7 +1961,18 @@
       { hora: "21:53", fin: "00:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "jueves17";
+    var programacionDomingo20 = [
+      { hora: "12:00", fin: "13:14", titulo: "Serie Anime : Dragon Ball", categoria: "animacion" },
+      { hora: "13:14", fin: "14:44", titulo: "Pelicula : El Hijo del Diablo", categoria: "pelicula" },
+      { hora: "14:44", fin: "16:12", titulo: "Especial Concert : Alan Walker", categoria: "musical" },
+      { hora: "16:12", fin: "16:58", titulo: "Santa Misa", categoria: "religioso" },
+      { hora: "16:58", fin: "17:31", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
+      { hora: "17:31", fin: "18:39", titulo: "Series Temporada 3 : Hanna Montana", categoria: "serie" },
+      { hora: "18:39", fin: "21:00", titulo: "Pelicula : Star Wars Episodio 3 La Venganza de los Sith", categoria: "pelicula" },
+      { hora: "21:00", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "viernes18";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2007,17 +2009,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnJue = document.getElementById("btnJueves17");
       var btnVie = document.getElementById("btnViernes18");
       var btnSab = document.getElementById("btnSabado19");
+      var btnDom = document.getElementById("btnDomingo20");
 
-      if (btnJue) btnJue.className = "tab-btn" + (dia === "jueves17" ? " active" : "");
       if (btnVie) btnVie.className = "tab-btn" + (dia === "viernes18" ? " active" : "");
       if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado19" ? " active" : "");
+      if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo20" ? " active" : "");
 
-      var lista = programacionJueves17;
-      if (dia === "viernes18") lista = programacionViernes18;
+      var lista = programacionViernes18;
       if (dia === "sabado19") lista = programacionSabado19;
+      if (dia === "domingo20") lista = programacionDomingo20;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2026,7 +2028,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "jueves17" && diaSemana === 4) || (dia === "viernes18" && diaSemana === 5) || (dia === "sabado19" && diaSemana === 6);
+      var esHoy = (dia === "viernes18" && diaSemana === 5) || (dia === "sabado19" && diaSemana === 6) || (dia === "domingo20" && diaSemana === 0);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2124,12 +2126,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('jueves17');
+      mostrarDia('viernes18');
       
       setInterval(function() {
-        if (diaActual === 'jueves17') mostrarDia('jueves17');
-        else if (diaActual === 'viernes18') mostrarDia('viernes18');
+        if (diaActual === 'viernes18') mostrarDia('viernes18');
         else if (diaActual === 'sabado19') mostrarDia('sabado19');
+        else if (diaActual === 'domingo20') mostrarDia('domingo20');
       }, 60000);
     };
   </script>
