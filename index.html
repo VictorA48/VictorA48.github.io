@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnViernes18" onclick="mostrarDia('viernes18')">
-            <i class="fas fa-calendar-day"></i> Viernes 18 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnSabado19" onclick="mostrarDia('sabado19')">
+          <button class="tab-btn active" id="btnSabado19" onclick="mostrarDia('sabado19')">
             <i class="fas fa-calendar-day"></i> Sabado 19 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnDomingo20" onclick="mostrarDia('domingo20')">
             <i class="fas fa-calendar-day"></i> Domingo 20 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnLunes21" onclick="mostrarDia('lunes21')">
+            <i class="fas fa-calendar-day"></i> Lunes 21 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,15 +1935,6 @@
         });
     }
 
-    var programacionViernes18 = [
-      { hora: "16:00", fin: "17:12", titulo: "Especial Concert : Oliver Heldens", categoria: "musical" },
-      { hora: "17:12", fin: "17:45", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
-      { hora: "17:45", fin: "18:35", titulo: "Serie Temporada 4: Juegos de Tronos", categoria: "serie" },
-      { hora: "18:35", fin: "20:27", titulo: "Pelicula : La Barberia 3 El Siguiente Corte", categoria: "pelicula" },
-      { hora: "20:27", fin: "21:17", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "21:17", fin: "15:59", titulo: "Fin de la Transmisión (Volvemos a las 01:00 Horas) Transmision Especial Continua", categoria: "general" }
-    ];
-
     var programacionSabado19 = [
       { hora: "01:00", fin: "02:14", titulo: "Especial Concert : Above & Beyond", categoria: "musical" },
       { hora: "02:14", fin: "05:16", titulo: "Especial Concert : Defqon 1", categoria: "musical" },
@@ -1972,7 +1963,16 @@
       { hora: "21:00", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "viernes18";
+    var programacionLunes21 = [
+      { hora: "16:00", fin: "17:34", titulo: "Especial Concert : Ajja", categoria: "musical" },
+      { hora: "17:34", fin: "18:13", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
+      { hora: "18:13", fin: "19:18", titulo: "Serie Temporada 4: Juegos de Tronos", categoria: "serie" },
+      { hora: "19:18", fin: "21:25", titulo: "Pelicula: Figuras Ocultas", categoria: "pelicula" },
+      { hora: "21:25", fin: "22:30", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "22:30", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "sabado19";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2009,17 +2009,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnVie = document.getElementById("btnViernes18");
       var btnSab = document.getElementById("btnSabado19");
       var btnDom = document.getElementById("btnDomingo20");
+      var btnLun = document.getElementById("btnLunes21");
 
-      if (btnVie) btnVie.className = "tab-btn" + (dia === "viernes18" ? " active" : "");
       if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado19" ? " active" : "");
       if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo20" ? " active" : "");
+      if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes21" ? " active" : "");
 
-      var lista = programacionViernes18;
-      if (dia === "sabado19") lista = programacionSabado19;
+      var lista = programacionSabado19;
       if (dia === "domingo20") lista = programacionDomingo20;
+      if (dia === "lunes21") lista = programacionLunes21;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2028,7 +2028,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "viernes18" && diaSemana === 5) || (dia === "sabado19" && diaSemana === 6) || (dia === "domingo20" && diaSemana === 0);
+      var esHoy = (dia === "sabado19" && diaSemana === 6) || (dia === "domingo20" && diaSemana === 0) || (dia === "lunes21" && diaSemana === 1);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2126,12 +2126,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('viernes18');
+      mostrarDia('sabado19');
       
       setInterval(function() {
-        if (diaActual === 'viernes18') mostrarDia('viernes18');
-        else if (diaActual === 'sabado19') mostrarDia('sabado19');
+        if (diaActual === 'sabado19') mostrarDia('sabado19');
         else if (diaActual === 'domingo20') mostrarDia('domingo20');
+        else if (diaActual === 'lunes21') mostrarDia('lunes21');
       }, 60000);
     };
   </script>
