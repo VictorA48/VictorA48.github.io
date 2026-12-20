@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnSabado19" onclick="mostrarDia('sabado19')">
-            <i class="fas fa-calendar-day"></i> Sabado 19 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnDomingo20" onclick="mostrarDia('domingo20')">
+          <button class="tab-btn active" id="btnDomingo20" onclick="mostrarDia('domingo20')">
             <i class="fas fa-calendar-day"></i> Domingo 20 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnLunes21" onclick="mostrarDia('lunes21')">
             <i class="fas fa-calendar-day"></i> Lunes 21 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnMartes22" onclick="mostrarDia('martes22')">
+            <i class="fas fa-calendar-day"></i> Martes 22 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,23 +1935,6 @@
         });
     }
 
-    var programacionSabado19 = [
-      { hora: "01:00", fin: "02:14", titulo: "Especial Concert : Above & Beyond", categoria: "musical" },
-      { hora: "02:14", fin: "05:16", titulo: "Especial Concert : Defqon 1", categoria: "musical" },
-      { hora: "05:16", fin: "06:53", titulo: "Pelicula : El Mejor de la Nieve", categoria: "pelicula" },
-      { hora: "06:53", fin: "08:51", titulo: "Especial Concert : Adam Beyer", categoria: "musical" },
-      { hora: "08:51", fin: "10:56", titulo: "Especial : VideoClips 90 Eurodance", categoria: "musical" },
-      { hora: "10:56", fin: "12:34", titulo: "Pelicula: Super Mario Galaxy La Pelicula", categoria: "pelicula" },
-      { hora: "12:34", fin: "13:22", titulo: "Comedia : Los Tres Chiflados", categoria: "pelicula" },
-      { hora: "13:22", fin: "14:36", titulo: "Anime : Dragon Ball", categoria: "animacion" },
-      { hora: "14:36", fin: "16:38", titulo: "Pelicula : Sonic 2 La Pelicula", categoria: "pelicula" },
-      { hora: "16:38", fin: "17:16", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
-      { hora: "17:16", fin: "18:24", titulo: "Series Temporada 3 Hannah Montana", categoria: "serie" },
-      { hora: "18:24", fin: "19:30", titulo: "Especial : Culture Beat", categoria: "musical" },
-      { hora: "19:30", fin: "21:53", titulo: "Pelicula : Star Wars Episodio 2 El Ataque de los Clones", categoria: "pelicula" },
-      { hora: "21:53", fin: "00:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionDomingo20 = [
       { hora: "12:00", fin: "13:14", titulo: "Serie Anime : Dragon Ball", categoria: "animacion" },
       { hora: "13:14", fin: "14:44", titulo: "Pelicula : El Hijo del Diablo", categoria: "pelicula" },
@@ -1972,7 +1955,17 @@
       { hora: "22:30", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "sabado19";
+    var programacionMartes22 = [
+      { hora: "16:00", fin: "17:37", titulo: "Especial Concert : Farboy Slim", categoria: "musical" },
+      { hora: "17:37", fin: "18:11", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
+      { hora: "18:11", fin: "19:03", titulo: "Serie Temporada 5: Juegos de Tronos", categoria: "serie" },
+      { hora: "19:03", fin: "19:31", titulo: "Serie Temporada 1: Hombre vs Bebe", categoria: "serie" },
+      { hora: "19:31", fin: "21:30", titulo: "Pelicula: El Muñeco De Nieve", categoria: "pelicula" },
+      { hora: "21:30", fin: "22:20", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "22:20", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "domingo20";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2009,17 +2002,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnSab = document.getElementById("btnSabado19");
       var btnDom = document.getElementById("btnDomingo20");
       var btnLun = document.getElementById("btnLunes21");
+      var btnMar = document.getElementById("btnMartes22");
 
-      if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado19" ? " active" : "");
       if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo20" ? " active" : "");
       if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes21" ? " active" : "");
+      if (btnMar) btnMar.className = "tab-btn" + (dia === "martes22" ? " active" : "");
 
-      var lista = programacionSabado19;
-      if (dia === "domingo20") lista = programacionDomingo20;
+      var lista = programacionDomingo20;
       if (dia === "lunes21") lista = programacionLunes21;
+      if (dia === "martes22") lista = programacionMartes22;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2028,7 +2021,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "sabado19" && diaSemana === 6) || (dia === "domingo20" && diaSemana === 0) || (dia === "lunes21" && diaSemana === 1);
+      var esHoy = (dia === "domingo20" && diaSemana === 0) || (dia === "lunes21" && diaSemana === 1) || (dia === "martes22" && diaSemana === 2);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2126,12 +2119,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('sabado19');
+      mostrarDia('domingo20');
       
       setInterval(function() {
-        if (diaActual === 'sabado19') mostrarDia('sabado19');
-        else if (diaActual === 'domingo20') mostrarDia('domingo20');
+        if (diaActual === 'domingo20') mostrarDia('domingo20');
         else if (diaActual === 'lunes21') mostrarDia('lunes21');
+        else if (diaActual === 'martes22') mostrarDia('martes22');
       }, 60000);
     };
   </script>
