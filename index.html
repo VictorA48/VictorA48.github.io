@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnLunes21" onclick="mostrarDia('lunes21')">
-            <i class="fas fa-calendar-day"></i> Lunes 21 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnMartes22" onclick="mostrarDia('martes22')">
+          <button class="tab-btn active" id="btnMartes22" onclick="mostrarDia('martes22')">
             <i class="fas fa-calendar-day"></i> Martes 22 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnMiercoles23" onclick="mostrarDia('miercoles23')">
             <i class="fas fa-calendar-day"></i> Miercoles 23 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnJueves24" onclick="mostrarDia('jueves24')">
+            <i class="fas fa-calendar-day"></i> Jueves 24 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,15 +1935,6 @@
         });
     }
 
-    var programacionLunes21 = [
-      { hora: "16:00", fin: "17:34", titulo: "Especial Concert : Ajja", categoria: "musical" },
-      { hora: "17:34", fin: "18:13", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
-      { hora: "18:13", fin: "19:18", titulo: "Serie Temporada 4: Juegos de Tronos", categoria: "serie" },
-      { hora: "19:18", fin: "21:25", titulo: "Pelicula: Figuras Ocultas", categoria: "pelicula" },
-      { hora: "21:25", fin: "22:30", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "22:30", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionMartes22 = [
       { hora: "16:00", fin: "17:37", titulo: "Especial Concert : Fatboy Slim", categoria: "musical" },
       { hora: "17:37", fin: "18:11", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
@@ -1959,13 +1950,28 @@
       { hora: "14:31", fin: "16:38", titulo: "Pelicula Clasicas : Ghost La Sombra Del Amor “1990”", categoria: "pelicula" },
       { hora: "16:38", fin: "17:10", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
       { hora: "17:10", fin: "18:06", titulo: "Serie Temporada 5 : Juegos de Tronos", categoria: "serie" },
-      { hora: "18:06", fin: "18:31", titulo: "Serie Temporada 1 : Hombre vs Bebe", categoria: "serie" },
+      { hora: "18:06", fin: "18:31", titulo: "Serie Temporada 1: Hombre vs Bebe", categoria: "serie" },
       { hora: "18:31", fin: "20:23", titulo: "Pelicula : La Chica del Tren", categoria: "pelicula" },
       { hora: "20:23", fin: "21:14", titulo: "Series : La Tierra Prometida", categoria: "serie" },
       { hora: "21:14", fin: "13:29", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "lunes21";
+    var programacionJueves24 = [
+      { hora: "10:00", fin: "10:59", titulo: "Especial Concert : Alan Walker", categoria: "musical" },
+      { hora: "10:59", fin: "12:18", titulo: "Especial : Anyma Presents Genesys Set Mix", categoria: "musical" },
+      { hora: "12:18", fin: "13:49", titulo: "Pelicula : 31 Minutos Calurosa Navidad", categoria: "pelicula" },
+      { hora: "13:49", fin: "15:39", titulo: "Pelicula : Navidad en Armonia", categoria: "pelicula" },
+      { hora: "15:39", fin: "16:18", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
+      { hora: "16:18", fin: "17:54", titulo: "Pelicula : Los Fantasmas de Scrooge", categoria: "pelicula" },
+      { hora: "17:54", fin: "18:21", titulo: "Series Temporada 1 : Hombre vs Bebe", categoria: "serie" },
+      { hora: "18:21", fin: "20:06", titulo: "Pelicula El Grinch", categoria: "pelicula" },
+      { hora: "20:06", fin: "21:25", titulo: "Pelicula : Hasta La Madre De La Navidad", categoria: "pelicula" },
+      { hora: "21:25", fin: "23:08", titulo: "Pelicula : Mi Pobre Angelito", categoria: "pelicula" },
+      { hora: "23:08", fin: "00:23", titulo: "Especial Concert : Dash Berlin", categoria: "musical" },
+      { hora: "00:23", fin: "09:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "martes22";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2002,17 +2008,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnLun = document.getElementById("btnLunes21");
       var btnMar = document.getElementById("btnMartes22");
       var btnMie = document.getElementById("btnMiercoles23");
+      var btnJue = document.getElementById("btnJueves24");
 
-      if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes21" ? " active" : "");
       if (btnMar) btnMar.className = "tab-btn" + (dia === "martes22" ? " active" : "");
       if (btnMie) btnMie.className = "tab-btn" + (dia === "miercoles23" ? " active" : "");
+      if (btnJue) btnJue.className = "tab-btn" + (dia === "jueves24" ? " active" : "");
 
-      var lista = programacionLunes21;
-      if (dia === "martes22") lista = programacionMartes22;
+      var lista = programacionMartes22;
       if (dia === "miercoles23") lista = programacionMiercoles23;
+      if (dia === "jueves24") lista = programacionJueves24;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2021,7 +2027,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "lunes21" && diaSemana === 1) || (dia === "martes22" && diaSemana === 2) || (dia === "miercoles23" && diaSemana === 3);
+      var esHoy = (dia === "martes22" && diaSemana === 2) || (dia === "miercoles23" && diaSemana === 3) || (dia === "jueves24" && diaSemana === 4);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2119,12 +2125,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('lunes21');
+      mostrarDia('martes22');
       
       setInterval(function() {
-        if (diaActual === 'lunes21') mostrarDia('lunes21');
-        else if (diaActual === 'martes22') mostrarDia('martes22');
+        if (diaActual === 'martes22') mostrarDia('martes22');
         else if (diaActual === 'miercoles23') mostrarDia('miercoles23');
+        else if (diaActual === 'jueves24') mostrarDia('jueves24');
       }, 60000);
     };
   </script>
