@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnMartes22" onclick="mostrarDia('martes22')">
-            <i class="fas fa-calendar-day"></i> Martes 22 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnMiercoles23" onclick="mostrarDia('miercoles23')">
+          <button class="tab-btn active" id="btnMiercoles23" onclick="mostrarDia('miercoles23')">
             <i class="fas fa-calendar-day"></i> Miercoles 23 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnJueves24" onclick="mostrarDia('jueves24')">
             <i class="fas fa-calendar-day"></i> Jueves 24 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnViernes25" onclick="mostrarDia('viernes25')">
+            <i class="fas fa-calendar-day"></i> Viernes 25 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,16 +1935,6 @@
         });
     }
 
-    var programacionMartes22 = [
-      { hora: "16:00", fin: "17:37", titulo: "Especial Concert : Fatboy Slim", categoria: "musical" },
-      { hora: "17:37", fin: "18:11", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
-      { hora: "18:11", fin: "19:03", titulo: "Serie Temporada 5: Juegos de Tronos", categoria: "serie" },
-      { hora: "19:03", fin: "19:31", titulo: "Serie Temporada 1: Hombre vs Bebe", categoria: "serie" },
-      { hora: "19:31", fin: "21:30", titulo: "Pelicula: El Muñeco De Nieve", categoria: "pelicula" },
-      { hora: "21:30", fin: "22:20", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "22:20", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionMiercoles23 = [
       { hora: "13:30", fin: "14:31", titulo: "Especial : Ultra Megamix", categoria: "musical" },
       { hora: "14:31", fin: "16:38", titulo: "Pelicula Clasicas : Ghost La Sombra Del Amor “1990”", categoria: "pelicula" },
@@ -1971,7 +1961,20 @@
       { hora: "00:23", fin: "09:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "martes22";
+    var programacionViernes25 = [
+      { hora: "09:00", fin: "09:44", titulo: "Pelicula : Paw Patrol Especial de Navidad", categoria: "pelicula" },
+      { hora: "09:44", fin: "11:28", titulo: "Pelicula: Navidad en la Granja", categoria: "pelicula" },
+      { hora: "11:28", fin: "11:10", titulo: "Pelicula : Guardianes de la Galaxia Especial de las Fiestas", categoria: "pelicula" },
+      { hora: "11:10", fin: "12:40", titulo: "Pelicula : Navidad Contigo", categoria: "pelicula" },
+      { hora: "12:40", fin: "14:20", titulo: "Pelicula : Reviviendo la Navidad", categoria: "pelicula" },
+      { hora: "14:20", fin: "14:54", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
+      { hora: "14:54", fin: "16:54", titulo: "Pelicula: Mi Pobre Angelito 2 Perdido en Nueva York", categoria: "pelicula" },
+      { hora: "16:54", fin: "18:24", titulo: "Pelicula : La Magia de la Navidad", categoria: "pelicula" },
+      { hora: "18:24", fin: "21:45", titulo: "Especial Navidad : VideoClips", categoria: "musical" },
+      { hora: "21:45", fin: "08:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "miercoles23";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2008,17 +2011,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnMar = document.getElementById("btnMartes22");
       var btnMie = document.getElementById("btnMiercoles23");
       var btnJue = document.getElementById("btnJueves24");
+      var btnVie = document.getElementById("btnViernes25");
 
-      if (btnMar) btnMar.className = "tab-btn" + (dia === "martes22" ? " active" : "");
       if (btnMie) btnMie.className = "tab-btn" + (dia === "miercoles23" ? " active" : "");
       if (btnJue) btnJue.className = "tab-btn" + (dia === "jueves24" ? " active" : "");
+      if (btnVie) btnVie.className = "tab-btn" + (dia === "viernes25" ? " active" : "");
 
-      var lista = programacionMartes22;
-      if (dia === "miercoles23") lista = programacionMiercoles23;
+      var lista = programacionMiercoles23;
       if (dia === "jueves24") lista = programacionJueves24;
+      if (dia === "viernes25") lista = programacionViernes25;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2027,7 +2030,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "martes22" && diaSemana === 2) || (dia === "miercoles23" && diaSemana === 3) || (dia === "jueves24" && diaSemana === 4);
+      var esHoy = (dia === "miercoles23" && diaSemana === 3) || (dia === "jueves24" && diaSemana === 4) || (dia === "viernes25" && diaSemana === 5);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2125,12 +2128,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('martes22');
+      mostrarDia('miercoles23');
       
       setInterval(function() {
-        if (diaActual === 'martes22') mostrarDia('martes22');
-        else if (diaActual === 'miercoles23') mostrarDia('miercoles23');
+        if (diaActual === 'miercoles23') mostrarDia('miercoles23');
         else if (diaActual === 'jueves24') mostrarDia('jueves24');
+        else if (diaActual === 'viernes25') mostrarDia('viernes25');
       }, 60000);
     };
   </script>
