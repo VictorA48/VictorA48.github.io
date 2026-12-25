@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnJueves24" onclick="mostrarDia('jueves24')">
-            <i class="fas fa-calendar-day"></i> Jueves 24 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnViernes25" onclick="mostrarDia('viernes25')">
+          <button class="tab-btn active" id="btnViernes25" onclick="mostrarDia('viernes25')">
             <i class="fas fa-calendar-day"></i> Viernes 25 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnSabado26" onclick="mostrarDia('sabado26')">
             <i class="fas fa-calendar-day"></i> Sabado 26 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnDomingo27" onclick="mostrarDia('domingo27')">
+            <i class="fas fa-calendar-day"></i> Domingo 27 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,21 +1935,6 @@
         });
     }
 
-    var programacionJueves24 = [
-      { hora: "10:00", fin: "10:59", titulo: "Especial Concert : Alan Walker", categoria: "musical" },
-      { hora: "10:59", fin: "12:18", titulo: "Especial : Anyma Presents Genesys Set Mix", categoria: "musical" },
-      { hora: "12:18", fin: "13:49", titulo: "Pelicula : 31 Minutos Calurosa Navidad", categoria: "pelicula" },
-      { hora: "13:49", fin: "15:39", titulo: "Pelicula : Navidad en Armonia", categoria: "pelicula" },
-      { hora: "15:39", fin: "16:18", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
-      { hora: "16:18", fin: "17:54", titulo: "Pelicula : Los Fantasmas de Scrooge", categoria: "pelicula" },
-      { hora: "17:54", fin: "18:21", titulo: "Series Temporada 1 : Hombre vs Bebe", categoria: "serie" },
-      { hora: "18:21", fin: "20:06", titulo: "Pelicula El Grinch", categoria: "pelicula" },
-      { hora: "20:06", fin: "21:25", titulo: "Pelicula : Hasta La Madre De La Navidad", categoria: "pelicula" },
-      { hora: "21:25", fin: "23:08", titulo: "Pelicula : Mi Pobre Angelito", categoria: "pelicula" },
-      { hora: "23:08", fin: "00:23", titulo: "Especial Concert : Dash Berlin", categoria: "musical" },
-      { hora: "00:23", fin: "09:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionViernes25 = [
       { hora: "09:00", fin: "09:44", titulo: "Pelicula : Paw Patrol Especial de Navidad", categoria: "pelicula" },
       { hora: "09:44", fin: "11:28", titulo: "Pelicula: Navidad en la Granja", categoria: "pelicula" },
@@ -1964,7 +1949,7 @@
     ];
 
     var programacionSabado26 = [
-      { hora: "12:00", fin: "12:49", titulo: "Comedia : Los Tres Chiflados", categoria: "pelicula" },
+      { hora: "12:00", fin: "12:49", titulo: "Comedia : Los Tres Chiflados", categoria: "general" },
       { hora: "12:49", fin: "14:03", titulo: "Serie Anime : Dragon Ball", categoria: "animacion" },
       { hora: "14:03", fin: "15:45", titulo: "Pelicula : Mi Pobre Angelito 3", categoria: "pelicula" },
       { hora: "15:45", fin: "16:53", titulo: "Series Temporada 3 : Hanna Montana", categoria: "serie" },
@@ -1974,7 +1959,18 @@
       { hora: "21:11", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "jueves24";
+    var programacionDomingo27 = [
+      { hora: "12:00", fin: "13:14", titulo: "Serie Anime : Dragon Ball", categoria: "animacion" },
+      { hora: "13:14", fin: "14:39", titulo: "Pelicula : Lo Desconocido La Piramide Perdida", categoria: "pelicula" },
+      { hora: "14:39", fin: "16:40", titulo: "Especial Concert : Eric Prydz", categoria: "musical" },
+      { hora: "16:40", fin: "17:26", titulo: "Santa Misa", categoria: "religioso" },
+      { hora: "17:26", fin: "17:59", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
+      { hora: "17:59", fin: "19:06", titulo: "Series Temporada 3 : Hanna Montana", categoria: "serie" },
+      { hora: "19:06", fin: "21:14", titulo: "Pelicula : Star Wars Episodio 5 El Imperio Contraataca", categoria: "pelicula" },
+      { hora: "21:14", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "viernes25";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2011,17 +2007,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnJue = document.getElementById("btnJueves24");
       var btnVie = document.getElementById("btnViernes25");
       var btnSab = document.getElementById("btnSabado26");
+      var btnDom = document.getElementById("btnDomingo27");
 
-      if (btnJue) btnJue.className = "tab-btn" + (dia === "jueves24" ? " active" : "");
       if (btnVie) btnVie.className = "tab-btn" + (dia === "viernes25" ? " active" : "");
       if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado26" ? " active" : "");
+      if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo27" ? " active" : "");
 
-      var lista = programacionJueves24;
-      if (dia === "viernes25") lista = programacionViernes25;
+      var lista = programacionViernes25;
       if (dia === "sabado26") lista = programacionSabado26;
+      if (dia === "domingo27") lista = programacionDomingo27;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2030,7 +2026,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "jueves24" && diaSemana === 4) || (dia === "viernes25" && diaSemana === 5) || (dia === "sabado26" && diaSemana === 6);
+      var esHoy = (dia === "viernes25" && diaSemana === 5) || (dia === "sabado26" && diaSemana === 6) || (dia === "domingo27" && diaSemana === 0);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2128,12 +2124,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('jueves24');
+      mostrarDia('viernes25');
       
       setInterval(function() {
-        if (diaActual === 'jueves24') mostrarDia('jueves24');
-        else if (diaActual === 'viernes25') mostrarDia('viernes25');
+        if (diaActual === 'viernes25') mostrarDia('viernes25');
         else if (diaActual === 'sabado26') mostrarDia('sabado26');
+        else if (diaActual === 'domingo27') mostrarDia('domingo27');
       }, 60000);
     };
   </script>
