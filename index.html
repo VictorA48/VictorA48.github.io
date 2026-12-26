@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnViernes25" onclick="mostrarDia('viernes25')">
-            <i class="fas fa-calendar-day"></i> Viernes 25 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnSabado26" onclick="mostrarDia('sabado26')">
+          <button class="tab-btn active" id="btnSabado26" onclick="mostrarDia('sabado26')">
             <i class="fas fa-calendar-day"></i> Sabado 26 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnDomingo27" onclick="mostrarDia('domingo27')">
             <i class="fas fa-calendar-day"></i> Domingo 27 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnLunes28" onclick="mostrarDia('lunes28')">
+            <i class="fas fa-calendar-day"></i> Lunes 28 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,19 +1935,6 @@
         });
     }
 
-    var programacionViernes25 = [
-      { hora: "09:00", fin: "09:44", titulo: "Pelicula : Paw Patrol Especial de Navidad", categoria: "pelicula" },
-      { hora: "09:44", fin: "11:28", titulo: "Pelicula: Navidad en la Granja", categoria: "pelicula" },
-      { hora: "11:28", fin: "11:10", titulo: "Pelicula : Guardianes de la Galaxia Especial de las Fiestas", categoria: "pelicula" },
-      { hora: "11:10", fin: "12:40", titulo: "Pelicula : Navidad Contigo", categoria: "pelicula" },
-      { hora: "12:40", fin: "14:20", titulo: "Pelicula : Reviviendo la Navidad", categoria: "pelicula" },
-      { hora: "14:20", fin: "14:54", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
-      { hora: "14:54", fin: "16:54", titulo: "Pelicula: Mi Pobre Angelito 2 Perdido en Nueva York", categoria: "pelicula" },
-      { hora: "16:54", fin: "18:24", titulo: "Pelicula : La Magia de la Navidad", categoria: "pelicula" },
-      { hora: "18:24", fin: "21:45", titulo: "Especial Navidad : VideoClips", categoria: "musical" },
-      { hora: "21:45", fin: "08:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionSabado26 = [
       { hora: "12:00", fin: "12:49", titulo: "Comedia : Los Tres Chiflados", categoria: "general" },
       { hora: "12:49", fin: "14:03", titulo: "Serie Anime : Dragon Ball", categoria: "animacion" },
@@ -1970,7 +1957,16 @@
       { hora: "21:14", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "viernes25";
+    var programacionLunes28 = [
+      { hora: "18:00", fin: "18:38", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
+      { hora: "18:38", fin: "19:16", titulo: "Series Temporada 1 : Hombre vs Bebe", categoria: "serie" },
+      { hora: "19:16", fin: "20:06", titulo: "Series Temporada 5 Juegos de Tronos", categoria: "serie" },
+      { hora: "20:06", fin: "21:46", titulo: "Pelicula: Elefantes Fantasma", categoria: "pelicula" },
+      { hora: "21:46", fin: "22:36", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "22:36", fin: "17:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "sabado26";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2007,17 +2003,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnVie = document.getElementById("btnViernes25");
       var btnSab = document.getElementById("btnSabado26");
       var btnDom = document.getElementById("btnDomingo27");
+      var btnLun = document.getElementById("btnLunes28");
 
-      if (btnVie) btnVie.className = "tab-btn" + (dia === "viernes25" ? " active" : "");
       if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado26" ? " active" : "");
       if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo27" ? " active" : "");
+      if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes28" ? " active" : "");
 
-      var lista = programacionViernes25;
-      if (dia === "sabado26") lista = programacionSabado26;
+      var lista = programacionSabado26;
       if (dia === "domingo27") lista = programacionDomingo27;
+      if (dia === "lunes28") lista = programacionLunes28;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2026,7 +2022,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "viernes25" && diaSemana === 5) || (dia === "sabado26" && diaSemana === 6) || (dia === "domingo27" && diaSemana === 0);
+      var esHoy = (dia === "sabado26" && diaSemana === 6) || (dia === "domingo27" && diaSemana === 0) || (dia === "lunes28" && diaSemana === 1);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2124,12 +2120,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('viernes25');
+      mostrarDia('sabado26');
       
       setInterval(function() {
-        if (diaActual === 'viernes25') mostrarDia('viernes25');
-        else if (diaActual === 'sabado26') mostrarDia('sabado26');
+        if (diaActual === 'sabado26') mostrarDia('sabado26');
         else if (diaActual === 'domingo27') mostrarDia('domingo27');
+        else if (diaActual === 'lunes28') mostrarDia('lunes28');
       }, 60000);
     };
   </script>
