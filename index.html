@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnSabado26" onclick="mostrarDia('sabado26')">
-            <i class="fas fa-calendar-day"></i> Sabado 26 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnDomingo27" onclick="mostrarDia('domingo27')">
+          <button class="tab-btn active" id="btnDomingo27" onclick="mostrarDia('domingo27')">
             <i class="fas fa-calendar-day"></i> Domingo 27 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnLunes28" onclick="mostrarDia('lunes28')">
             <i class="fas fa-calendar-day"></i> Lunes 28 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnMartes29" onclick="mostrarDia('martes29')">
+            <i class="fas fa-calendar-day"></i> Martes 29 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,17 +1935,6 @@
         });
     }
 
-    var programacionSabado26 = [
-      { hora: "12:00", fin: "12:49", titulo: "Comedia : Los Tres Chiflados", categoria: "general" },
-      { hora: "12:49", fin: "14:03", titulo: "Serie Anime : Dragon Ball", categoria: "animacion" },
-      { hora: "14:03", fin: "15:45", titulo: "Pelicula : Mi Pobre Angelito 3", categoria: "pelicula" },
-      { hora: "15:45", fin: "16:53", titulo: "Series Temporada 3 : Hanna Montana", categoria: "serie" },
-      { hora: "16:53", fin: "17:31", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
-      { hora: "17:31", fin: "19:06", titulo: "Pelicula : Nuestra Historia de Navidad", categoria: "pelicula" },
-      { hora: "19:06", fin: "21:11", titulo: "Pelicula : Star Wars Episodio 4 Una Nueva Esperanza", categoria: "pelicula" },
-      { hora: "21:11", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionDomingo27 = [
       { hora: "12:00", fin: "13:14", titulo: "Serie Anime : Dragon Ball", categoria: "animacion" },
       { hora: "13:14", fin: "14:39", titulo: "Pelicula : Lo Desconocido La Piramide Perdida", categoria: "pelicula" },
@@ -1966,7 +1955,16 @@
       { hora: "22:36", fin: "17:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "sabado26";
+    var programacionMartes29 = [
+      { hora: "16:00", fin: "17:38", titulo: "Concert : Pet Shop Boys", categoria: "musical" },
+      { hora: "17:38", fin: "18:12", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
+      { hora: "18:12", fin: "19:09", titulo: "Series Temporada 5 Juegos de Tronos", categoria: "serie" },
+      { hora: "19:09", fin: "20:29", titulo: "Pelicula: Una Carta a Papa", categoria: "pelicula" },
+      { hora: "20:29", fin: "21:19", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "21:19", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "domingo27";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2003,17 +2001,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnSab = document.getElementById("btnSabado26");
       var btnDom = document.getElementById("btnDomingo27");
       var btnLun = document.getElementById("btnLunes28");
+      var btnMar = document.getElementById("btnMartes29");
 
-      if (btnSab) btnSab.className = "tab-btn" + (dia === "sabado26" ? " active" : "");
       if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo27" ? " active" : "");
       if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes28" ? " active" : "");
+      if (btnMar) btnMar.className = "tab-btn" + (dia === "martes29" ? " active" : "");
 
-      var lista = programacionSabado26;
-      if (dia === "domingo27") lista = programacionDomingo27;
+      var lista = programacionDomingo27;
       if (dia === "lunes28") lista = programacionLunes28;
+      if (dia === "martes29") lista = programacionMartes29;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2022,7 +2020,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "sabado26" && diaSemana === 6) || (dia === "domingo27" && diaSemana === 0) || (dia === "lunes28" && diaSemana === 1);
+      var esHoy = (dia === "domingo27" && diaSemana === 0) || (dia === "lunes28" && diaSemana === 1) || (dia === "martes29" && diaSemana === 2);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2120,12 +2118,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('sabado26');
+      mostrarDia('domingo27');
       
       setInterval(function() {
-        if (diaActual === 'sabado26') mostrarDia('sabado26');
-        else if (diaActual === 'domingo27') mostrarDia('domingo27');
+        if (diaActual === 'domingo27') mostrarDia('domingo27');
         else if (diaActual === 'lunes28') mostrarDia('lunes28');
+        else if (diaActual === 'martes29') mostrarDia('martes29');
       }, 60000);
     };
   </script>
