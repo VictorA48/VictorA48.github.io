@@ -1464,14 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnDomingo27" onclick="mostrarDia('domingo27')">
-            <i class="fas fa-calendar-day"></i> Domingo 27 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnLunes28" onclick="mostrarDia('lunes28')">
+          <button class="tab-btn active" id="btnLunes28" onclick="mostrarDia('lunes28')">
             <i class="fas fa-calendar-day"></i> Lunes 28 Diciembre 2026
           </button>
           <button class="tab-btn" id="btnMartes29" onclick="mostrarDia('martes29')">
             <i class="fas fa-calendar-day"></i> Martes 29 Diciembre 2026
+          </button>
+          <button class="tab-btn" id="btnMiercoles30" onclick="mostrarDia('miercoles30')">
+            <i class="fas fa-calendar-day"></i> Miercoles 30 Diciembre 2026
           </button>
         </div>
       </div>
@@ -1935,17 +1935,6 @@
         });
     }
 
-    var programacionDomingo27 = [
-      { hora: "12:00", fin: "13:14", titulo: "Serie Anime : Dragon Ball", categoria: "animacion" },
-      { hora: "13:14", fin: "14:39", titulo: "Pelicula : Lo Desconocido La Piramide Perdida", categoria: "pelicula" },
-      { hora: "14:39", fin: "16:40", titulo: "Especial Concert : Eric Prydz", categoria: "musical" },
-      { hora: "16:40", fin: "17:26", titulo: "Santa Misa", categoria: "religioso" },
-      { hora: "17:26", fin: "17:59", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
-      { hora: "17:59", fin: "19:06", titulo: "Series Temporada 3 : Hanna Montana", categoria: "serie" },
-      { hora: "19:06", fin: "21:14", titulo: "Pelicula : Star Wars Episodio 5 El Imperio Contraataca", categoria: "pelicula" },
-      { hora: "21:14", fin: "11:59", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionLunes28 = [
       { hora: "18:00", fin: "18:38", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
       { hora: "18:38", fin: "19:16", titulo: "Series Temporada 1 : Hombre vs Bebe", categoria: "serie" },
@@ -1964,7 +1953,17 @@
       { hora: "21:19", fin: "15:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "domingo27";
+    var programacionMiercoles30 = [
+      { hora: "14:30", fin: "16:28", titulo: "Concert : Sandra", categoria: "musical" },
+      { hora: "16:28", fin: "18:08", titulo: "Pelicula Clasicas : Los Locos Addams “1991”", categoria: "pelicula" },
+      { hora: "18:08", fin: "18:41", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
+      { hora: "18:41", fin: "19:35", titulo: "Serie Temporada 5 : Juegos de Tronos", categoria: "serie" },
+      { hora: "19:35", fin: "21:20", titulo: "Pelicula : Los Cazafantasmas", categoria: "pelicula" },
+      { hora: "21:20", fin: "22:09", titulo: "Series : La Tierra Prometida", categoria: "serie" },
+      { hora: "22:09", fin: "14:29", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "lunes28";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -2001,17 +2000,17 @@
     function mostrarDia(dia) {
       diaActual = dia;
       
-      var btnDom = document.getElementById("btnDomingo27");
       var btnLun = document.getElementById("btnLunes28");
       var btnMar = document.getElementById("btnMartes29");
+      var btnMie = document.getElementById("btnMiercoles30");
 
-      if (btnDom) btnDom.className = "tab-btn" + (dia === "domingo27" ? " active" : "");
       if (btnLun) btnLun.className = "tab-btn" + (dia === "lunes28" ? " active" : "");
       if (btnMar) btnMar.className = "tab-btn" + (dia === "martes29" ? " active" : "");
+      if (btnMie) btnMie.className = "tab-btn" + (dia === "miercoles30" ? " active" : "");
 
-      var lista = programacionDomingo27;
-      if (dia === "lunes28") lista = programacionLunes28;
+      var lista = programacionLunes28;
       if (dia === "martes29") lista = programacionMartes29;
+      if (dia === "miercoles30") lista = programacionMiercoles30;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2020,7 +2019,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "domingo27" && diaSemana === 0) || (dia === "lunes28" && diaSemana === 1) || (dia === "martes29" && diaSemana === 2);
+      var esHoy = (dia === "lunes28" && diaSemana === 1) || (dia === "martes29" && diaSemana === 2) || (dia === "miercoles30" && diaSemana === 3);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2118,12 +2117,12 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('domingo27');
+      mostrarDia('lunes28');
       
       setInterval(function() {
-        if (diaActual === 'domingo27') mostrarDia('domingo27');
-        else if (diaActual === 'lunes28') mostrarDia('lunes28');
+        if (diaActual === 'lunes28') mostrarDia('lunes28');
         else if (diaActual === 'martes29') mostrarDia('martes29');
+        else if (diaActual === 'miercoles30') mostrarDia('miercoles30');
       }, 60000);
     };
   </script>
