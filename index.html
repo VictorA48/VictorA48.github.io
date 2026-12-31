@@ -1464,10 +1464,7 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnMiercoles30" onclick="mostrarDia('miercoles30')">
-            <i class="fas fa-calendar-day"></i> Miercoles 30 Diciembre 2026
-          </button>
-          <button class="tab-btn" id="btnJueves31" onclick="mostrarDia('jueves31')">
+          <button class="tab-btn active" id="btnJueves31" onclick="mostrarDia('jueves31')">
             <i class="fas fa-calendar-day"></i> Jueves 31 Diciembre 2026
           </button>
         </div>
@@ -1932,28 +1929,18 @@
         });
     }
 
-    var programacionMiercoles30 = [
-      { hora: "14:30", fin: "16:28", titulo: "Concert : Sandra", categoria: "musical" },
-      { hora: "16:28", fin: "18:08", titulo: "Pelicula Clasicas : Los Locos Addams “1991”", categoria: "pelicula" },
-      { hora: "18:08", fin: "18:41", titulo: "Santo Rosario “Misterios Gloriosos”", categoria: "religioso" },
-      { hora: "18:41", fin: "19:35", titulo: "Serie Temporada 5 : Juegos de Tronos", categoria: "serie" },
-      { hora: "19:35", fin: "21:20", titulo: "Pelicula : Los Cazafantasmas", categoria: "pelicula" },
-      { hora: "21:20", fin: "22:09", titulo: "Series : La Tierra Prometida", categoria: "serie" },
-      { hora: "22:09", fin: "14:29", titulo: "Fin de la Transmisión", categoria: "general" }
-    ];
-
     var programacionJueves31 = [
-      { hora: "13:00", fin: "15:22", titulo: "Pelicula : Star Wars. Episodio 9 (El Ascenso De Skywalker)", categoria: "pelicula" },
-      { hora: "15:22", fin: "17:44", titulo: "Pelicula : Forestgump “1994”", categoria: "pelicula" },
-      { hora: "17:44", fin: "19:15", titulo: "Documental : Antártida El Continente Prohibido Que Guarda La Verdadera Historia De La Tierra", categoria: "general" },
-      { hora: "19:15", fin: "19:53", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
-      { hora: "19:53", fin: "20:52", titulo: "Series Temporada 5 : Juegos de Tronos", categoria: "serie" },
-      { hora: "20:52", fin: "22:40", titulo: "Pelicula : Los Cazafantasmas 2", categoria: "pelicula" },
-      { hora: "22:40", fin: "00:54", titulo: "Concert : Carl Cox", categoria: "musical" },
-      { hora: "00:54", fin: "12:59", titulo: "Fin de la Transmisión", categoria: "general" }
+      { hora: "13:00", fin: "14:30", titulo: "Pelicula : Antártida El Continente Prohibido Que Guarda La Verdadera Historia De La Tierra.", categoria: "pelicula" },
+      { hora: "14:30", fin: "16:19", titulo: "Pelicula : Los Cazafantasmas 2", categoria: "pelicula" },
+      { hora: "16:19", fin: "16:57", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
+      { hora: "16:57", fin: "17:51", titulo: "Series Temporada 5 : Juegos de Tronos", categoria: "serie" },
+      { hora: "17:51", fin: "20:13", titulo: "Pelicula : Forrestgump", categoria: "pelicula" },
+      { hora: "20:13", fin: "22:26", titulo: "Especial Concert : Carl-Cox", categoria: "musical" },
+      { hora: "22:26", fin: "00:24", titulo: "Especial Concert : Armin Van Buuren", categoria: "musical" },
+      { hora: "00:24", fin: "12:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "miercoles30";
+    var diaActual = "jueves31";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -1988,16 +1975,12 @@
     }
 
     function mostrarDia(dia) {
-      diaActual = dia;
+      diaActual = "jueves31";
       
-      var btnMie = document.getElementById("btnMiercoles30");
       var btnJue = document.getElementById("btnJueves31");
+      if (btnJue) btnJue.className = "tab-btn active";
 
-      if (btnMie) btnMie.className = "tab-btn" + (dia === "miercoles30" ? " active" : "");
-      if (btnJue) btnJue.className = "tab-btn" + (dia === "jueves31" ? " active" : "");
-
-      var lista = programacionMiercoles30;
-      if (dia === "jueves31") lista = programacionJueves31;
+      var lista = programacionJueves31;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -2006,7 +1989,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (dia === "miercoles30" && diaSemana === 3) || (dia === "jueves31" && diaSemana === 4);
+      var esHoy = (diaSemana === 4);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2104,11 +2087,10 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('miercoles30');
+      mostrarDia('jueves31');
       
       setInterval(function() {
-        if (diaActual === 'miercoles30') mostrarDia('miercoles30');
-        else if (diaActual === 'jueves31') mostrarDia('jueves31');
+        mostrarDia('jueves31');
       }, 60000);
     };
   </script>
