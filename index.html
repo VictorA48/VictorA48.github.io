@@ -1464,8 +1464,8 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnJueves31" onclick="mostrarDia('jueves31')">
-            <i class="fas fa-calendar-day"></i> Jueves 31 Diciembre 2026
+          <button class="tab-btn active" id="btnViernes1" onclick="mostrarDia('viernes1')">
+            <i class="fas fa-calendar-day"></i> Viernes 1 Enero 2027
           </button>
         </div>
       </div>
@@ -1929,18 +1929,18 @@
         });
     }
 
-    var programacionJueves31 = [
-      { hora: "13:00", fin: "14:30", titulo: "Documental : Antártida El Continente Prohibido Que Guarda La Verdadera Historia De La Tierra.", categoria: "general" },
-      { hora: "14:30", fin: "16:19", titulo: "Pelicula : Los Cazafantasmas 2", categoria: "pelicula" },
-      { hora: "16:19", fin: "16:57", titulo: "Santo Rosario “Misterios Luminosos”", categoria: "religioso" },
-      { hora: "16:57", fin: "17:51", titulo: "Series Temporada 5 : Juegos de Tronos", categoria: "serie" },
-      { hora: "17:51", fin: "20:13", titulo: "Pelicula : Forrestgump", categoria: "pelicula" },
-      { hora: "20:13", fin: "22:26", titulo: "Especial Concert : Carl-Cox", categoria: "musical" },
-      { hora: "22:26", fin: "00:24", titulo: "Especial Concert : Armin Van Buuren", categoria: "musical" },
-      { hora: "00:24", fin: "12:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    var programacionViernes1 = [
+      { hora: "11:00", fin: "12:37", titulo: "Pelicula : El Gordo y el Flaco", categoria: "pelicula" },
+      { hora: "12:37", fin: "14:17", titulo: "Pelicula : El Festin de Babette", categoria: "pelicula" },
+      { hora: "14:17", fin: "15:44", titulo: "Pelicula : Perruestrado En Navidad", categoria: "pelicula" },
+      { hora: "15:44", fin: "16:22", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
+      { hora: "16:22", fin: "17:22", titulo: "Series Temporada 5 : Juegos de Tronos", categoria: "serie" },
+      { hora: "17:22", fin: "19:17", titulo: "Especial Concert : Synthony Show", categoria: "musical" },
+      { hora: "19:17", fin: "23:18", titulo: "Especial Concert : Tiesto Prismatic", categoria: "musical" },
+      { hora: "23:18", fin: "10:59", titulo: "Fin de la Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "jueves31";
+    var diaActual = "viernes1";
 
     function obtenerMinutos(h) {
       if (!h) return 0;
@@ -1975,12 +1975,12 @@
     }
 
     function mostrarDia(dia) {
-      diaActual = "jueves31";
+      diaActual = "viernes1";
       
-      var btnJue = document.getElementById("btnJueves31");
-      if (btnJue) btnJue.className = "tab-btn active";
+      var btnVie = document.getElementById("btnViernes1");
+      if (btnVie) btnVie.className = "tab-btn active";
 
-      var lista = programacionJueves31;
+      var lista = programacionViernes1;
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -1989,7 +1989,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (diaSemana === 4);
+      var esHoy = (diaSemana === 5);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -2087,10 +2087,10 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('jueves31');
+      mostrarDia('viernes1');
       
       setInterval(function() {
-        mostrarDia('jueves31');
+        mostrarDia('viernes1');
       }, 60000);
     };
   </script>
