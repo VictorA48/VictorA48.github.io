@@ -1464,8 +1464,14 @@
         </div>
         
         <div class="tabs-container">
-          <button class="tab-btn active" id="btnViernes1" onclick="mostrarDia('viernes1')">
-            <i class="fas fa-calendar-day"></i> Viernes 1 Enero 2027
+          <button class="tab-btn" id="btnSabado2" onclick="mostrarDia('sabado2')">
+            <i class="fas fa-calendar-day"></i> Sabado 2 Enero 2027
+          </button>
+          <button class="tab-btn" id="btnDomingo3" onclick="mostrarDia('domingo3')">
+            <i class="fas fa-calendar-day"></i> Domingo 3 Enero 2027
+          </button>
+          <button class="tab-btn active" id="btnLunes4" onclick="mostrarDia('lunes4')">
+            <i class="fas fa-calendar-day"></i> Lunes 4 Enero 2027
           </button>
         </div>
       </div>
@@ -1929,21 +1935,29 @@
         });
     }
 
-    var programacionViernes1 = [
-      { hora: "10:00", fin: "11:37", titulo: "Pelicula : El Gordo y el Flaco", categoria: "pelicula" },
-      { hora: "11:37", fin: "13:17", titulo: "Pelicula : El Festin de Babette", categoria: "pelicula" },
-      { hora: "13:17", fin: "14:44", titulo: "Pelicula : Perruestrado En Navidad", categoria: "pelicula" },
-      { hora: "14:44", fin: "15:22", titulo: "Santo Rosario “Misterios Dolorosos”", categoria: "religioso" },
-      { hora: "15:22", fin: "16:22", titulo: "Series Temporada 5 : Juegos de Tronos", categoria: "serie" },
-      { hora: "16:22", fin: "18:17", titulo: "Especial Concert : Synthony Show", categoria: "musical" },
-      { hora: "18:17", fin: "22:18", titulo: "Especial Concert : Tiesto", categoria: "musical" },
-      { hora: "22:18", fin: "09:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    var programacionSabado2 = [
+      { hora: "--:--", fin: "--:--", titulo: "No Hay Transmisión", categoria: "general" }
     ];
 
-    var diaActual = "viernes1";
+    var programacionDomingo3 = [
+      { hora: "--:--", fin: "--:--", titulo: "No Hay Transmision", categoria: "general" }
+    ];
+
+    var programacionLunes4 = [
+      { hora: "13:00", fin: "14:00", titulo: "Especial : Disco Megamix", categoria: "musical" },
+      { hora: "14:00", fin: "14:48", titulo: "Series Comedia : Los Tres Chiflados", categoria: "serie" },
+      { hora: "14:48", fin: "16:35", titulo: "Pelicula : Ip Man 1", categoria: "pelicula" },
+      { hora: "16:35", fin: "17:14", titulo: "Santo Rosario “Misterios Gozosos”", categoria: "religioso" },
+      { hora: "17:14", fin: "18:14", titulo: "Series Temporada 5 Juego de Tronos", categoria: "serie" },
+      { hora: "18:14", fin: "19:44", titulo: "Película : Punto de Exterminio", categoria: "pelicula" },
+      { hora: "19:44", fin: "21:24", titulo: "Serie : La Tierra Prometida", categoria: "serie" },
+      { hora: "21:24", fin: "12:59", titulo: "Fin de la Transmisión", categoria: "general" }
+    ];
+
+    var diaActual = "lunes4";
 
     function obtenerMinutos(h) {
-      if (!h) return 0;
+      if (!h || h.indexOf(":") === -1) return 0;
       var p = h.split(":");
       return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
     }
@@ -1975,12 +1989,24 @@
     }
 
     function mostrarDia(dia) {
-      diaActual = "viernes1";
-      
-      var btnVie = document.getElementById("btnViernes1");
-      if (btnVie) btnVie.className = "tab-btn active";
+      diaActual = (dia === "sabado2" || dia === "domingo3" || dia === "lunes4") ? dia : "lunes4";
 
-      var lista = programacionViernes1;
+      var btnSab = document.getElementById("btnSabado2");
+      var btnDom = document.getElementById("btnDomingo3");
+      var btnLun = document.getElementById("btnLunes4");
+      if (btnSab) btnSab.className = "tab-btn" + (diaActual === "sabado2" ? " active" : "");
+      if (btnDom) btnDom.className = "tab-btn" + (diaActual === "domingo3" ? " active" : "");
+      if (btnLun) btnLun.className = "tab-btn" + (diaActual === "lunes4" ? " active" : "");
+
+      var lista = programacionLunes4;
+      var diaObjetivo = 1;
+      if (diaActual === "sabado2") {
+        lista = programacionSabado2;
+        diaObjetivo = 6;
+      } else if (diaActual === "domingo3") {
+        lista = programacionDomingo3;
+        diaObjetivo = 0;
+      }
 
       var contenedor = document.getElementById("grillaProgramacion");
       if (!contenedor) return;
@@ -1989,7 +2015,7 @@
       var ah = new Date();
       var hm = ah.getHours() * 60 + ah.getMinutes();
       var diaSemana = ah.getDay();
-      var esHoy = (diaSemana === 5);
+      var esHoy = (diaSemana === diaObjetivo);
 
       for (var i = 0; i < lista.length; i++) {
         var item = lista[i];
@@ -1997,7 +2023,7 @@
         var mf = obtenerMinutos(item.fin);
 
         var enAire = false;
-        if (esHoy) {
+        if (esHoy && item.hora !== "--:--") {
           if (mf < mi) {
             enAire = (hm >= mi || hm < mf);
           } else {
@@ -2006,11 +2032,15 @@
         }
 
         var esFinTransmision = item.titulo.includes("Fin de la Programación") || item.titulo.includes("Fin de la Transmisión");
+        var esSinTransmision = item.titulo.toLowerCase().includes("no hay transmisi");
 
         var cardClass = "schedule-card";
         var tagHtml = "";
 
-        if (enAire) {
+        if (esSinTransmision) {
+          cardClass += " is-offline-live";
+          tagHtml = '<span class="live-tag-red">SIN TRANSMISIÓN</span>';
+        } else if (enAire) {
           if (esFinTransmision) {
             cardClass += " is-offline-live";
             tagHtml = '<span class="live-tag-red">FIN DE PROGRAMACIÓN</span>';
@@ -2087,10 +2117,10 @@
       setInterval(actualizarClimaAutomatico, 600000);
 
       iniciarPlayer();
-      mostrarDia('viernes1');
+      mostrarDia('lunes4');
       
       setInterval(function() {
-        mostrarDia('viernes1');
+        mostrarDia(diaActual);
       }, 60000);
     };
   </script>
